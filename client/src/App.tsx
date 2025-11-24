@@ -61,6 +61,8 @@ function AppContent() {
         <Route path="/merchants" component={MerchantsPage} />
         <Route path="/drivers" component={DriversPage} />
         <Route path="/reviews-ratings" component={ReviewsRatingsPage} />
+        <Route path="/backoffice" component={Backoffice} />
+        <Route path="/backoffice/:actor" component={BackofficeActor} />
         <Route path="/:path*" component={NotFound} />
       </Switch>
     );
@@ -193,7 +195,6 @@ function AppContent() {
               <Route path="/merchants" component={MerchantsPage} />
               <Route path="/drivers" component={DriversPage} />
               <Route path="/reviews-ratings" component={ReviewsRatingsPage} />
-              <Route path="/backoffice/:actor" component={BackofficeActor} />
               <Route component={NotFound} />
             </Switch>
           </main>
@@ -207,11 +208,7 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Switch>
-          <Route path="/backoffice" component={Backoffice} />
-          <Route path="/backoffice/:actor" component={BackofficeActor} />
-          <Route component={AppContent} />
-        </Switch>
+        <AppContent />
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
