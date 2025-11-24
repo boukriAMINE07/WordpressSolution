@@ -37,13 +37,13 @@ const FEATURES = [
   { 
     icon: Package, 
     title: "Suppliers", 
-    desc: "Manage your product catalog, track inventory, and fulfill orders from multiple merchants efficiently.",
+    desc: "Manage your product catalog, track inventory, and fulfill orders from suppliers.",
     points: ["Product catalog management", "Real-time inventory tracking", "Multi-merchant fulfillment"]
   },
   { 
     icon: ShoppingCart, 
     title: "Merchants", 
-    desc: "Curate products from suppliers, run your storefront, and manage customer orders with ease.",
+    desc: "Curate products from suppliers, run your storefront, and manage customers.",
     points: ["Storefront management", "Supplier product curation", "Order processing"]
   },
   { 
@@ -55,13 +55,13 @@ const FEATURES = [
   { 
     icon: Users, 
     title: "Customers", 
-    desc: "Browse products, place orders, track deliveries in real-time, and rate your experience.",
+    desc: "Browse products, place orders, track deliveries in real-time, and rate.",
     points: ["Product discovery", "Order tracking", "Ratings & reviews"]
   },
   { 
     icon: MessageSquare, 
     title: "Support Team", 
-    desc: "Manage tickets, resolve disputes, and provide excellent support across all user interactions.",
+    desc: "Manage tickets, resolve disputes, and provide excellent support across.",
     points: ["Ticket management", "Dispute resolution", "Multi-channel support"]
   },
   { 
