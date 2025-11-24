@@ -19,6 +19,7 @@ import LivreurDashboard from "@/pages/livreur-dashboard";
 import ClientDashboard from "@/pages/client-dashboard";
 import SupportDashboard from "@/pages/support-dashboard";
 import Products from "@/pages/products";
+import MyProducts from "@/pages/my-products";
 import Orders from "@/pages/orders";
 import Messages from "@/pages/messages";
 import Deliveries from "@/pages/deliveries";
@@ -177,6 +178,7 @@ function AppContent() {
             <Switch>
               <Route path="/" component={DashboardComponent} />
               <Route path="/products" component={Products} />
+              <Route path="/my-products" component={MyProducts} />
               <Route path="/orders" component={Orders} />
               <Route path="/messages" component={Messages} />
               <Route path="/deliveries" component={Deliveries} />
