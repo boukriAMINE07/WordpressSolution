@@ -15,9 +15,9 @@ const CATEGORIES = [
 
 const SAMPLE_PRODUCTS = [
   { id: 1, name: "Wireless Headphones", price: 89.99, category: "electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.5, reviews: 234, stock: 45, shipping: "free" },
-  { id: 2, name: "Premium Denim Jacket", price: 129.99, category: "fashion", image: "https://images.unsplash.com/photo-1551028719-00167b16ebc5?w=300&h=300&fit=crop", supplier: "FashionHub", rating: 4.8, reviews: 512, stock: 28, shipping: "paid" },
+  { id: 2, name: "Premium Denim Jacket", price: 129.99, category: "fashion", image: "https://images.unsplash.com/photo-1591047990852-258a0edad6f9?w=300&h=300&fit=crop", supplier: "FashionHub", rating: 4.8, reviews: 512, stock: 28, shipping: "paid" },
   { id: 3, name: "Coffee Maker", price: 45.99, category: "home", image: "https://images.unsplash.com/photo-1517668808822-9ebb02ae2a0e?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.3, reviews: 189, stock: 67, shipping: "free" },
-  { id: 4, name: "Organic Coffee Beans", price: 15.99, category: "food", image: "https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=300&h=300&fit=crop", supplier: "FoodMart", rating: 4.7, reviews: 423, stock: 156, shipping: "free" },
+  { id: 4, name: "Organic Coffee Beans", price: 15.99, category: "food", image: "https://images.unsplash.com/photo-1447933601403-0c6688e566e2?w=300&h=300&fit=crop", supplier: "FoodMart", rating: 4.7, reviews: 423, stock: 156, shipping: "free" },
   { id: 5, name: "Skincare Set", price: 79.99, category: "beauty", image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&h=300&fit=crop", supplier: "BeautyPro", rating: 4.6, reviews: 678, stock: 39, shipping: "free" },
   { id: 6, name: "Smart Watch", price: 199.99, category: "electronics", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.9, reviews: 891, stock: 22, shipping: "free" },
   { id: 7, name: "Yoga Mat", price: 34.99, category: "home", image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.4, reviews: 267, stock: 89, shipping: "free" },
@@ -103,7 +103,7 @@ export default function Landing() {
             <h1 className="text-2xl font-semibold">MarketHub</h1>
           </div>
           <Button asChild data-testid="button-login">
-            <a href="/api/login">Sign In</a>
+            <a href="/api/login">Dashboard</a>
           </Button>
         </div>
       </header>
@@ -226,7 +226,7 @@ export default function Landing() {
 
               <div className="px-6 pb-4 mt-auto">
                 <Button className="w-full" size="sm" asChild>
-                  <a href="/api/login">View Details</a>
+                  <a href="/">View Details</a>
                 </Button>
               </div>
             </Card>
@@ -308,7 +308,7 @@ export default function Landing() {
                     </Badge>
                   </div>
                   <Button className="w-full" size="sm" asChild>
-                    <a href="/api/login">Visit Shop</a>
+                    <a href="/">Visit Shop</a>
                   </Button>
                 </div>
               </Card>
@@ -337,7 +337,7 @@ export default function Landing() {
               className="h-auto p-0 hover:no-default-hover-elevate"
               data-testid={`feature-card-${i}`}
             >
-              <a href="/api/login">
+              <a href="/">
                 <Card className="w-full hover-elevate transition-all cursor-pointer h-full">
                   <CardHeader className="pb-0">
                     <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
@@ -345,8 +345,8 @@ export default function Landing() {
                     </div>
                     <CardTitle className="text-xl text-left mb-2">{feature.title}</CardTitle>
                   </CardHeader>
-                  <div className="px-6 pb-6 space-y-4">
-                    <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
+                  <div className="px-6 pb-6 space-y-3">
+                    <p className="text-xs text-muted-foreground leading-relaxed">{feature.desc}</p>
                     <div className="space-y-2">
                       {feature.points.map((point, idx) => (
                         <div key={idx} className="flex items-start gap-2">
@@ -412,7 +412,7 @@ export default function Landing() {
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button size="lg" asChild data-testid="button-cta-login" className="gap-2">
-            <a href="/api/login">Start Your Journey <ArrowRight className="w-4 h-4" /></a>
+            <a href="/">Start Your Journey <ArrowRight className="w-4 h-4" /></a>
           </Button>
           <Button size="lg" variant="outline" asChild>
             <a href="#products">Explore Products</a>
