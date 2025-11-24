@@ -49,7 +49,7 @@ function AppContent() {
         <Route path="/" component={Landing} />
         <Route path="/product/:id" component={ProductDetail} />
         <Route path="/merchant/:id" component={MerchantShop} />
-        <Route component={NotFound} />
+        <Route path="/:path*" component={NotFound} />
       </Switch>
     );
   }

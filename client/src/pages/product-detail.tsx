@@ -43,71 +43,97 @@ export default function ProductDetail() {
             <a href="/" data-testid="button-back"><ArrowLeft className="w-4 h-4" /> Back</a>
           </Button>
           <div className="text-sm text-muted-foreground">Product Details</div>
-          <Button asChild>
-            <a href="/api/login">Dashboard</a>
-          </Button>
+          <div className="w-20" />
         </div>
       </header>
 
       {/* Content */}
-      <div className="max-w-5xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          {/* Image */}
-          <div className="relative">
-            <img 
-              src={product.image} 
-              alt={product.name}
-              className="w-full h-full object-cover rounded-lg"
-              data-testid={`product-image-${product.id}`}
-            />
+      <div className="max-w-6xl mx-auto px-6 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {/* Left: Image & Gallery */}
+          <div className="md:col-span-1">
+            <div className="relative rounded-lg overflow-hidden bg-muted h-96">
+              <img 
+                src={product.image} 
+                alt={product.name}
+                className="w-full h-full object-cover"
+                data-testid={`product-image-${product.id}`}
+              />
+            </div>
           </div>
 
-          {/* Details */}
-          <div className="space-y-6">
+          {/* Right: Details */}
+          <div className="md:col-span-2 space-y-6">
+            {/* Title & Category */}
             <div>
-              <Badge variant="secondary" className="mb-4">{product.category}</Badge>
-              <h1 className="text-4xl font-semibold mb-2" data-testid={`product-title-${product.id}`}>{product.name}</h1>
-              <p className="text-xl text-muted-foreground">{product.description}</p>
+              <div className="flex items-center gap-3 mb-4">
+                <Badge variant="secondary">{product.category}</Badge>
+                <Badge variant="outline" className="bg-green-50 text-green-800 border-green-200">In Stock</Badge>
+              </div>
+              <h1 className="text-5xl font-bold mb-3" data-testid={`product-title-${product.id}`}>{product.name}</h1>
+              <p className="text-lg text-muted-foreground leading-relaxed">{product.description}</p>
             </div>
 
-            {/* Rating */}
-            <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1">
-                <Star className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                <span className="font-semibold">{product.rating}</span>
-                <span className="text-sm text-muted-foreground">({product.reviews} reviews)</span>
+            {/* Rating & Reviews */}
+            <div className="flex items-center gap-6 pb-6 border-b">
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className={`w-5 h-5 ${i < Math.floor(product.rating) ? 'fill-yellow-400 text-yellow-400' : 'text-muted-foreground'}`} />
+                  ))}
+                </div>
+                <span className="text-lg font-bold">{product.rating}/5</span>
+              </div>
+              <div className="text-sm text-muted-foreground">
+                <span className="font-semibold text-foreground">{product.reviews}</span> verified reviews
               </div>
             </div>
 
-            {/* Price & Stock */}
-            <div className="border-t border-b py-6 space-y-3">
+            {/* Price Section */}
+            <div className="bg-card rounded-lg p-6 space-y-4">
               <div>
-                <p className="text-sm text-muted-foreground">Price</p>
-                <p className="text-3xl font-bold" data-testid={`product-price-${product.id}`}>${product.price}</p>
+                <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Price</p>
+                <p className="text-5xl font-bold text-primary" data-testid={`product-price-${product.id}`}>${product.price}</p>
               </div>
-              <div>
-                <p className="text-sm text-muted-foreground">Stock Available</p>
-                <p className="text-lg font-semibold" data-testid={`product-stock-${product.id}`}>{product.stock} units</p>
+              <div className="grid grid-cols-2 gap-4 pt-4">
+                <div>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Stock</p>
+                  <p className="text-2xl font-bold" data-testid={`product-stock-${product.id}`}>{product.stock}</p>
+                  <p className="text-xs text-muted-foreground">units available</p>
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">Supplier</p>
+                  <p className="text-lg font-semibold">{product.supplier}</p>
+                </div>
               </div>
             </div>
 
             {/* Features */}
-            <div className="space-y-3">
-              <div className="flex items-center gap-3">
-                <Truck className="w-5 h-5 text-primary" />
-                <span>{product.shipping === "free" ? "Free Shipping" : "Paid Shipping Available"}</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Shield className="w-5 h-5 text-primary" />
-                <span>Verified Supplier: {product.supplier}</span>
+            <div className="space-y-3 border-t border-b py-6">
+              <h3 className="font-semibold text-lg">Key Features</h3>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <Truck className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-medium">{product.shipping === "free" ? "Free Shipping" : "Paid Shipping"}</p>
+                    <p className="text-sm text-muted-foreground">{product.shipping === "free" ? "Included with order" : "Shipping cost calculated at checkout"}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <Shield className="w-5 h-5 text-primary flex-shrink-0" />
+                  <div>
+                    <p className="font-medium">Verified Seller</p>
+                    <p className="text-sm text-muted-foreground">Trusted seller with excellent ratings</p>
+                  </div>
+                </div>
               </div>
             </div>
 
             {/* CTA */}
-            <Button size="lg" className="w-full gap-2" asChild data-testid={`button-add-to-cart-${product.id}`}>
+            <Button size="lg" className="w-full h-12 text-base gap-2" asChild data-testid={`button-add-to-cart-${product.id}`}>
               <a href="/api/login">
                 <ShoppingCart className="w-5 h-5" />
-                Add to Cart
+                Add to Cart & Checkout
               </a>
             </Button>
           </div>

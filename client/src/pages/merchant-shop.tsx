@@ -51,9 +51,7 @@ export default function MerchantShop() {
             <a href="/" data-testid="button-back"><ArrowLeft className="w-4 h-4" /> Back</a>
           </Button>
           <div className="text-sm text-muted-foreground">Merchant Shop</div>
-          <Button asChild>
-            <a href="/api/login">Dashboard</a>
-          </Button>
+          <div className="w-20" />
         </div>
       </header>
 
