@@ -143,6 +143,7 @@ function AppContent() {
                   0
                 </Badge>
               </Button>
+              <LanguageSwitcher />
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <Button variant="ghost" className="relative h-10 w-10 rounded-full" data-testid="button-user-menu">
