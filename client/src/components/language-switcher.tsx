@@ -23,11 +23,14 @@ export function LanguageSwitcher() {
     }
   };
 
+  const languageLabel = language === 'fr' ? 'FR' : language === 'en' ? 'EN' : 'AR';
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" data-testid="button-language-switcher">
-          <Globe className="w-5 h-5" />
+        <Button variant="outline" size="sm" className="gap-2" data-testid="button-language-switcher">
+          <Globe className="w-4 h-4" />
+          <span className="text-xs font-semibold uppercase">{languageLabel}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
