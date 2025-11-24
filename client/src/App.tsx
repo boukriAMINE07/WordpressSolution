@@ -47,7 +47,6 @@ import { useState } from "react";
 
 function AppContent() {
   const { user, isLoading } = useAuth();
-  const { t } = useLanguage();
   const [selectedRole, setSelectedRole] = useState(user?.role || 'client');
   
   if (isLoading) {
