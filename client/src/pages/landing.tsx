@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, ShoppingBag, MapPin } from "lucide-react";
+import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Zap, TrendingUp, MapPin, ShieldCheck } from "lucide-react";
 import { useState, useRef } from "react";
 
 const CATEGORIES = [
@@ -15,14 +14,14 @@ const CATEGORIES = [
 ];
 
 const SAMPLE_PRODUCTS = [
-  { id: 1, name: "Wireless Headphones", price: 89.99, category: "electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.5 },
-  { id: 2, name: "Premium Denim Jacket", price: 129.99, category: "fashion", image: "https://images.unsplash.com/photo-1551028719-00167b16ebc5?w=300&h=300&fit=crop", supplier: "FashionHub", rating: 4.8 },
-  { id: 3, name: "Coffee Maker", price: 45.99, category: "home", image: "https://images.unsplash.com/photo-1517668808822-9ebb02ae2a0e?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.3 },
-  { id: 4, name: "Organic Coffee Beans", price: 15.99, category: "food", image: "https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=300&h=300&fit=crop", supplier: "FoodMart", rating: 4.7 },
-  { id: 5, name: "Skincare Set", price: 79.99, category: "beauty", image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&h=300&fit=crop", supplier: "BeautyPro", rating: 4.6 },
-  { id: 6, name: "Smart Watch", price: 199.99, category: "electronics", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.9 },
-  { id: 7, name: "Yoga Mat", price: 34.99, category: "home", image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.4 },
-  { id: 8, name: "Running Shoes", price: 119.99, category: "fashion", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop", supplier: "SportGear", rating: 4.7 },
+  { id: 1, name: "Wireless Headphones", price: 89.99, category: "electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.5, reviews: 234, stock: 45, shipping: "free" },
+  { id: 2, name: "Premium Denim Jacket", price: 129.99, category: "fashion", image: "https://images.unsplash.com/photo-1551028719-00167b16ebc5?w=300&h=300&fit=crop", supplier: "FashionHub", rating: 4.8, reviews: 512, stock: 28, shipping: "paid" },
+  { id: 3, name: "Coffee Maker", price: 45.99, category: "home", image: "https://images.unsplash.com/photo-1517668808822-9ebb02ae2a0e?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.3, reviews: 189, stock: 67, shipping: "free" },
+  { id: 4, name: "Organic Coffee Beans", price: 15.99, category: "food", image: "https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=300&h=300&fit=crop", supplier: "FoodMart", rating: 4.7, reviews: 423, stock: 156, shipping: "free" },
+  { id: 5, name: "Skincare Set", price: 79.99, category: "beauty", image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&h=300&fit=crop", supplier: "BeautyPro", rating: 4.6, reviews: 678, stock: 39, shipping: "free" },
+  { id: 6, name: "Smart Watch", price: 199.99, category: "electronics", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.9, reviews: 891, stock: 22, shipping: "free" },
+  { id: 7, name: "Yoga Mat", price: 34.99, category: "home", image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.4, reviews: 267, stock: 89, shipping: "free" },
+  { id: 8, name: "Running Shoes", price: 119.99, category: "fashion", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop", supplier: "SportGear", rating: 4.7, reviews: 445, stock: 51, shipping: "paid" },
 ];
 
 const MERCHANTS = [
@@ -34,9 +33,19 @@ const MERCHANTS = [
   { id: 6, name: "SportGear Pro", location: "Denver, CO", rating: 4.8, products: 267, image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=300&fit=crop" },
 ];
 
+const FEATURES = [
+  { icon: Package, title: "Suppliers", desc: "Manage your product catalog, track inventory, and fulfill orders from multiple merchants efficiently." },
+  { icon: ShoppingCart, title: "Merchants", desc: "Curate products from suppliers, run your storefront, and manage customer orders with ease." },
+  { icon: Truck, title: "Delivery Drivers", desc: "View assigned deliveries, optimize routes, update status in real-time, and capture proof of delivery." },
+  { icon: Users, title: "Customers", desc: "Browse products, place orders, track deliveries in real-time, and rate your experience." },
+  { icon: MessageSquare, title: "Support Team", desc: "Manage tickets, resolve disputes, and provide excellent support across all user interactions." },
+  { icon: Star, title: "Reviews & Ratings", desc: "Build trust with comprehensive reviews for products, merchants, and delivery experiences." },
+];
+
 export default function Landing() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const sliderRef = useRef(null);
+  const [scrollPos, setScrollPos] = useState(0);
 
   const filteredProducts = selectedCategory === "all" 
     ? SAMPLE_PRODUCTS 
@@ -44,7 +53,7 @@ export default function Landing() {
 
   const scroll = (direction) => {
     if (sliderRef.current) {
-      const scrollAmount = 400;
+      const scrollAmount = 420;
       sliderRef.current.scrollBy({ 
         left: direction === "left" ? -scrollAmount : scrollAmount, 
         behavior: "smooth" 
@@ -69,27 +78,37 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="relative max-w-7xl mx-auto px-6 py-20 md:py-32">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-primary/5 via-transparent to-transparent rounded-3xl blur-3xl" />
-        <div className="text-center max-w-4xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-            <CheckCircle2 className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium">Trusted by 1000+ businesses</span>
-          </div>
-          <h2 className="text-5xl md:text-6xl font-semibold text-foreground mb-6 leading-tight">
-            Your Complete<br />E-Commerce Ecosystem
-          </h2>
-          <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-            Connect suppliers, merchants, delivery drivers, and customers in one seamless platform. Manage inventory, process orders, track deliveries, and grow your business with real-time insights.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button size="lg" asChild data-testid="button-get-started" className="gap-2">
-              <a href="/api/login">Get Started <ArrowRight className="w-4 h-4" /></a>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
-              <a href="#products">Browse Products</a>
-            </Button>
+      {/* Hero Section with Background */}
+      <section className="relative overflow-hidden py-20 md:py-32">
+        <div className="absolute inset-0 -z-10">
+          <img 
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=600&fit=crop"
+            alt="Background"
+            className="w-full h-full object-cover opacity-10"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40" />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
+              <CheckCircle2 className="w-4 h-4 text-primary" />
+              <span className="text-sm font-medium">Trusted by 1000+ businesses</span>
+            </div>
+            <h2 className="text-5xl md:text-6xl font-semibold text-foreground mb-6 leading-tight">
+              Your Complete<br />E-Commerce Ecosystem
+            </h2>
+            <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
+              Connect suppliers, merchants, delivery drivers, and customers in one seamless platform. Manage inventory, process orders, track deliveries, and grow your business with real-time insights.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <Button size="lg" asChild data-testid="button-get-started" className="gap-2">
+                <a href="/api/login">Get Started <ArrowRight className="w-4 h-4" /></a>
+              </Button>
+              <Button size="lg" variant="outline" asChild>
+                <a href="#products">Browse Products</a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
@@ -118,33 +137,60 @@ export default function Landing() {
         {/* Products Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {filteredProducts.map((product) => (
-            <Card key={product.id} className="hover-elevate overflow-hidden transition-all" data-testid={`product-card-${product.id}`}>
+            <Card key={product.id} className="hover-elevate overflow-hidden transition-all flex flex-col" data-testid={`product-card-${product.id}`}>
               <div className="relative overflow-hidden h-48 bg-muted">
                 <img 
                   src={product.image} 
                   alt={product.name}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 />
-                <Badge className="absolute top-3 right-3" variant="secondary" data-testid={`product-category-${product.id}`}>
-                  {CATEGORIES.find(c => c.id === product.category)?.name}
-                </Badge>
-              </div>
-              <CardHeader className="pb-4">
-                <div className="flex items-start justify-between gap-2 mb-2">
-                  <div className="flex-1">
-                    <CardTitle className="text-lg line-clamp-2">{product.name}</CardTitle>
-                    <CardDescription className="text-xs mt-1">{product.supplier}</CardDescription>
-                  </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                <div className="absolute top-3 right-3 flex flex-col gap-2">
+                  <Badge variant="secondary" data-testid={`product-category-${product.id}`}>
+                    {CATEGORIES.find(c => c.id === product.category)?.name}
+                  </Badge>
+                  {product.shipping === "free" && (
+                    <Badge className="bg-green-600 hover:bg-green-700">Free Shipping</Badge>
+                  )}
                 </div>
+              </div>
+
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg line-clamp-2">{product.name}</CardTitle>
+                <CardDescription className="text-xs flex items-center gap-1 mt-1">
+                  <ShieldCheck className="w-3 h-3" />
+                  {product.supplier}
+                </CardDescription>
+              </CardHeader>
+
+              <div className="px-6 pb-3 space-y-2">
                 <div className="flex items-center justify-between">
                   <span className="text-2xl font-bold text-primary">${product.price}</span>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1 bg-yellow-50 dark:bg-yellow-900/20 px-2 py-1 rounded">
                     <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                    <span className="text-sm font-medium">{product.rating}</span>
+                    <span className="text-sm font-semibold">{product.rating}</span>
                   </div>
                 </div>
-              </CardHeader>
-              <div className="px-6 pb-4">
+                
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>{product.reviews} reviews</span>
+                  <span className="flex items-center gap-1">
+                    <Zap className="w-3 h-3 text-orange-500" />
+                    {product.stock} in stock
+                  </span>
+                </div>
+
+                <div className="pt-1 pb-2">
+                  <div className="w-full bg-muted rounded-full h-1.5">
+                    <div 
+                      className="bg-green-500 h-1.5 rounded-full" 
+                      style={{ width: `${Math.min(product.stock / 100 * 100, 100)}%` }}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="px-6 pb-4 mt-auto">
                 <Button className="w-full" size="sm" asChild>
                   <a href="/api/login">View Details</a>
                 </Button>
@@ -156,45 +202,76 @@ export default function Landing() {
 
       {/* Merchants Slider Section */}
       <section className="max-w-7xl mx-auto px-6 py-20 border-b">
-        <div className="mb-12">
-          <h3 className="text-4xl font-semibold text-foreground mb-2">Featured Merchants</h3>
-          <p className="text-lg text-muted-foreground">Shop from verified sellers across different categories</p>
+        <div className="mb-12 flex items-center justify-between">
+          <div>
+            <h3 className="text-4xl font-semibold text-foreground mb-2">Featured Merchants</h3>
+            <p className="text-lg text-muted-foreground">Shop from verified sellers across different categories</p>
+          </div>
+          <div className="flex gap-2">
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => scroll("left")}
+              data-testid="button-scroll-merchants-left"
+              className="hidden md:flex"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={() => scroll("right")}
+              data-testid="button-scroll-merchants-right"
+              className="hidden md:flex"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </Button>
+          </div>
         </div>
 
         {/* Slider */}
-        <div className="relative group">
+        <div className="relative">
           <div 
             ref={sliderRef}
-            className="flex gap-6 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory"
-            style={{ scrollBehavior: 'smooth' }}
+            className="flex gap-6 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory hide-scrollbar"
+            style={{ scrollBehavior: 'smooth', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {MERCHANTS.map((merchant) => (
               <Card 
                 key={merchant.id} 
-                className="flex-shrink-0 w-80 hover-elevate overflow-hidden transition-all snap-center" 
+                className="flex-shrink-0 w-96 hover-elevate overflow-hidden transition-all snap-center" 
                 data-testid={`merchant-card-${merchant.id}`}
               >
                 <div className="relative overflow-hidden h-40 bg-muted">
                   <img 
                     src={merchant.image}
                     alt={merchant.name}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                 </div>
                 <CardHeader className="pb-3">
-                  <CardTitle className="text-lg">{merchant.name}</CardTitle>
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground mt-2">
-                    <MapPin className="w-4 h-4" />
-                    {merchant.location}
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex-1">
+                      <CardTitle className="text-lg">{merchant.name}</CardTitle>
+                      <div className="flex items-center gap-1 text-sm text-muted-foreground mt-2">
+                        <MapPin className="w-4 h-4" />
+                        {merchant.location}
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 bg-blue-50 dark:bg-blue-900/20 px-2 py-1 rounded whitespace-nowrap">
+                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      <span className="font-semibold text-sm">{merchant.rating}</span>
+                    </div>
                   </div>
                 </CardHeader>
                 <div className="px-6 pb-4 space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
-                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                      <span className="font-medium">{merchant.rating}</span>
-                    </div>
-                    <span className="text-sm text-muted-foreground">{merchant.products} products</span>
+                  <div className="flex items-center justify-between text-sm">
+                    <span className="text-muted-foreground">{merchant.products} products</span>
+                    <Badge variant="outline" className="flex items-center gap-1">
+                      <TrendingUp className="w-3 h-3" />
+                      Popular
+                    </Badge>
                   </div>
                   <Button className="w-full" size="sm" asChild>
                     <a href="/api/login">Visit Shop</a>
@@ -203,30 +280,13 @@ export default function Landing() {
               </Card>
             ))}
           </div>
-
-          {/* Slider Controls */}
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 opacity-0 group-hover:opacity-100 transition-opacity z-10"
-            onClick={() => scroll("left")}
-            data-testid="button-scroll-merchants-left"
-          >
-            <ChevronLeft className="w-4 h-4" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 opacity-0 group-hover:opacity-100 transition-opacity z-10"
-            onClick={() => scroll("right")}
-            data-testid="button-scroll-merchants-right"
-          >
-            <ChevronRight className="w-4 h-4" />
-          </Button>
         </div>
+
+        {/* Mobile hint */}
+        <p className="text-xs text-muted-foreground text-center mt-4 md:hidden">Swipe to see more merchants</p>
       </section>
 
-      {/* Features Grid */}
+      {/* Features Grid - Now with clickable links */}
       <section id="features" className="max-w-7xl mx-auto px-6 py-20 border-b">
         <div className="text-center mb-16">
           <h3 className="text-4xl font-semibold text-foreground mb-4">Built for Every Role</h3>
@@ -235,23 +295,26 @@ export default function Landing() {
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[
-            { icon: Package, title: "Suppliers", desc: "Manage your product catalog, track inventory, and fulfill orders from multiple merchants efficiently." },
-            { icon: ShoppingCart, title: "Merchants", desc: "Curate products from suppliers, run your storefront, and manage customer orders with ease." },
-            { icon: Truck, title: "Delivery Drivers", desc: "View assigned deliveries, optimize routes, update status in real-time, and capture proof of delivery." },
-            { icon: Users, title: "Customers", desc: "Browse products, place orders, track deliveries in real-time, and rate your experience." },
-            { icon: MessageSquare, title: "Support Team", desc: "Manage tickets, resolve disputes, and provide excellent support across all user interactions." },
-            { icon: Star, title: "Reviews & Ratings", desc: "Build trust with comprehensive reviews for products, merchants, and delivery experiences." },
-          ].map((feature, i) => (
-            <Card key={i} className="hover-elevate transition-all">
-              <CardHeader>
-                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                  <feature.icon className="w-7 h-7 text-primary" />
-                </div>
-                <CardTitle className="text-xl">{feature.title}</CardTitle>
-                <CardDescription className="text-base leading-relaxed">{feature.desc}</CardDescription>
-              </CardHeader>
-            </Card>
+          {FEATURES.map((feature, i) => (
+            <Button
+              key={i}
+              variant="ghost"
+              asChild
+              className="h-auto p-0 hover:no-default-hover-elevate"
+              data-testid={`feature-card-${i}`}
+            >
+              <a href="/api/login">
+                <Card className="w-full hover-elevate transition-all cursor-pointer">
+                  <CardHeader>
+                    <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                      <feature.icon className="w-7 h-7 text-primary" />
+                    </div>
+                    <CardTitle className="text-xl text-left">{feature.title}</CardTitle>
+                    <CardDescription className="text-base leading-relaxed text-left">{feature.desc}</CardDescription>
+                  </CardHeader>
+                </Card>
+              </a>
+            </Button>
           ))}
         </div>
       </section>
