@@ -1,8 +1,57 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, ShoppingBag, MapPin } from "lucide-react";
+import { useState, useRef } from "react";
+
+const CATEGORIES = [
+  { id: "all", name: "All Categories" },
+  { id: "electronics", name: "Electronics" },
+  { id: "fashion", name: "Fashion" },
+  { id: "home", name: "Home & Garden" },
+  { id: "food", name: "Food & Beverages" },
+  { id: "beauty", name: "Beauty & Health" },
+];
+
+const SAMPLE_PRODUCTS = [
+  { id: 1, name: "Wireless Headphones", price: 89.99, category: "electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.5 },
+  { id: 2, name: "Premium Denim Jacket", price: 129.99, category: "fashion", image: "https://images.unsplash.com/photo-1551028719-00167b16ebc5?w=300&h=300&fit=crop", supplier: "FashionHub", rating: 4.8 },
+  { id: 3, name: "Coffee Maker", price: 45.99, category: "home", image: "https://images.unsplash.com/photo-1517668808822-9ebb02ae2a0e?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.3 },
+  { id: 4, name: "Organic Coffee Beans", price: 15.99, category: "food", image: "https://images.unsplash.com/photo-1559056199-641a0ac8b3f4?w=300&h=300&fit=crop", supplier: "FoodMart", rating: 4.7 },
+  { id: 5, name: "Skincare Set", price: 79.99, category: "beauty", image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&h=300&fit=crop", supplier: "BeautyPro", rating: 4.6 },
+  { id: 6, name: "Smart Watch", price: 199.99, category: "electronics", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.9 },
+  { id: 7, name: "Yoga Mat", price: 34.99, category: "home", image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.4 },
+  { id: 8, name: "Running Shoes", price: 119.99, category: "fashion", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop", supplier: "SportGear", rating: 4.7 },
+];
+
+const MERCHANTS = [
+  { id: 1, name: "TechCorp Electronics", location: "Silicon Valley, CA", rating: 4.8, products: 245, image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop" },
+  { id: 2, name: "FashionHub Boutique", location: "New York, NY", rating: 4.7, products: 189, image: "https://images.unsplash.com/photo-1567521464027-f127ff144326?w=400&h=300&fit=crop" },
+  { id: 3, name: "HomeGoods Store", location: "Los Angeles, CA", rating: 4.6, products: 512, image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=300&fit=crop" },
+  { id: 4, name: "FoodMart Organic", location: "Portland, OR", rating: 4.9, products: 178, image: "https://images.unsplash.com/photo-1554224311-beee415c201f?w=400&h=300&fit=crop" },
+  { id: 5, name: "BeautyPro Cosmetics", location: "Miami, FL", rating: 4.5, products: 341, image: "https://images.unsplash.com/photo-1596462502278-af3e5667dd70?w=400&h=300&fit=crop" },
+  { id: 6, name: "SportGear Pro", location: "Denver, CO", rating: 4.8, products: 267, image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=300&fit=crop" },
+];
 
 export default function Landing() {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const sliderRef = useRef(null);
+
+  const filteredProducts = selectedCategory === "all" 
+    ? SAMPLE_PRODUCTS 
+    : SAMPLE_PRODUCTS.filter(p => p.category === selectedCategory);
+
+  const scroll = (direction) => {
+    if (sliderRef.current) {
+      const scrollAmount = 400;
+      sliderRef.current.scrollBy({ 
+        left: direction === "left" ? -scrollAmount : scrollAmount, 
+        behavior: "smooth" 
+      });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -39,14 +88,146 @@ export default function Landing() {
               <a href="/api/login">Get Started <ArrowRight className="w-4 h-4" /></a>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <a href="#features">Learn More</a>
+              <a href="#products">Browse Products</a>
             </Button>
           </div>
         </div>
       </section>
 
+      {/* Products Section */}
+      <section id="products" className="max-w-7xl mx-auto px-6 py-20 border-b">
+        <div className="mb-12">
+          <h3 className="text-4xl font-semibold text-foreground mb-2">Featured Products</h3>
+          <p className="text-lg text-muted-foreground mb-8">Discover thousands of quality products from trusted sellers</p>
+          
+          {/* Category Filter */}
+          <div className="flex gap-3 overflow-x-auto pb-4" data-testid="category-filters">
+            {CATEGORIES.map((cat) => (
+              <Button
+                key={cat.id}
+                variant={selectedCategory === cat.id ? "default" : "outline"}
+                onClick={() => setSelectedCategory(cat.id)}
+                data-testid={`filter-category-${cat.id}`}
+              >
+                {cat.name}
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        {/* Products Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {filteredProducts.map((product) => (
+            <Card key={product.id} className="hover-elevate overflow-hidden transition-all" data-testid={`product-card-${product.id}`}>
+              <div className="relative overflow-hidden h-48 bg-muted">
+                <img 
+                  src={product.image} 
+                  alt={product.name}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
+                <Badge className="absolute top-3 right-3" variant="secondary" data-testid={`product-category-${product.id}`}>
+                  {CATEGORIES.find(c => c.id === product.category)?.name}
+                </Badge>
+              </div>
+              <CardHeader className="pb-4">
+                <div className="flex items-start justify-between gap-2 mb-2">
+                  <div className="flex-1">
+                    <CardTitle className="text-lg line-clamp-2">{product.name}</CardTitle>
+                    <CardDescription className="text-xs mt-1">{product.supplier}</CardDescription>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold text-primary">${product.price}</span>
+                  <div className="flex items-center gap-1">
+                    <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                    <span className="text-sm font-medium">{product.rating}</span>
+                  </div>
+                </div>
+              </CardHeader>
+              <div className="px-6 pb-4">
+                <Button className="w-full" size="sm" asChild>
+                  <a href="/api/login">View Details</a>
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Merchants Slider Section */}
+      <section className="max-w-7xl mx-auto px-6 py-20 border-b">
+        <div className="mb-12">
+          <h3 className="text-4xl font-semibold text-foreground mb-2">Featured Merchants</h3>
+          <p className="text-lg text-muted-foreground">Shop from verified sellers across different categories</p>
+        </div>
+
+        {/* Slider */}
+        <div className="relative group">
+          <div 
+            ref={sliderRef}
+            className="flex gap-6 overflow-x-auto pb-4 scroll-smooth snap-x snap-mandatory"
+            style={{ scrollBehavior: 'smooth' }}
+          >
+            {MERCHANTS.map((merchant) => (
+              <Card 
+                key={merchant.id} 
+                className="flex-shrink-0 w-80 hover-elevate overflow-hidden transition-all snap-center" 
+                data-testid={`merchant-card-${merchant.id}`}
+              >
+                <div className="relative overflow-hidden h-40 bg-muted">
+                  <img 
+                    src={merchant.image}
+                    alt={merchant.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg">{merchant.name}</CardTitle>
+                  <div className="flex items-center gap-1 text-sm text-muted-foreground mt-2">
+                    <MapPin className="w-4 h-4" />
+                    {merchant.location}
+                  </div>
+                </CardHeader>
+                <div className="px-6 pb-4 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1">
+                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      <span className="font-medium">{merchant.rating}</span>
+                    </div>
+                    <span className="text-sm text-muted-foreground">{merchant.products} products</span>
+                  </div>
+                  <Button className="w-full" size="sm" asChild>
+                    <a href="/api/login">Visit Shop</a>
+                  </Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          {/* Slider Controls */}
+          <Button
+            variant="outline"
+            size="icon"
+            className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 opacity-0 group-hover:opacity-100 transition-opacity z-10"
+            onClick={() => scroll("left")}
+            data-testid="button-scroll-merchants-left"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </Button>
+          <Button
+            variant="outline"
+            size="icon"
+            className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 opacity-0 group-hover:opacity-100 transition-opacity z-10"
+            onClick={() => scroll("right")}
+            data-testid="button-scroll-merchants-right"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </Button>
+        </div>
+      </section>
+
       {/* Features Grid */}
-      <section id="features" className="max-w-7xl mx-auto px-6 py-20">
+      <section id="features" className="max-w-7xl mx-auto px-6 py-20 border-b">
         <div className="text-center mb-16">
           <h3 className="text-4xl font-semibold text-foreground mb-4">Built for Every Role</h3>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
@@ -54,77 +235,24 @@ export default function Landing() {
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card className="hover-elevate transition-all" data-testid="card-feature-suppliers">
-            <CardHeader>
-              <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <Package className="w-7 h-7 text-primary" />
-              </div>
-              <CardTitle className="text-xl">Suppliers</CardTitle>
-              <CardDescription className="text-base leading-relaxed">
-                Manage your product catalog, track inventory, and fulfill orders from multiple merchants efficiently. Monitor stock levels and optimize your operations.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="hover-elevate transition-all" data-testid="card-feature-merchants">
-            <CardHeader>
-              <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <ShoppingCart className="w-7 h-7 text-primary" />
-              </div>
-              <CardTitle className="text-xl">Merchants</CardTitle>
-              <CardDescription className="text-base leading-relaxed">
-                Curate products from suppliers, run your storefront, and manage customer orders with ease. Build your brand and reach more customers.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="hover-elevate transition-all" data-testid="card-feature-drivers">
-            <CardHeader>
-              <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <Truck className="w-7 h-7 text-primary" />
-              </div>
-              <CardTitle className="text-xl">Delivery Drivers</CardTitle>
-              <CardDescription className="text-base leading-relaxed">
-                View assigned deliveries, optimize routes, update status in real-time, and capture proof of delivery. Maximize your earnings.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="hover-elevate transition-all" data-testid="card-feature-customers">
-            <CardHeader>
-              <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <Users className="w-7 h-7 text-primary" />
-              </div>
-              <CardTitle className="text-xl">Customers</CardTitle>
-              <CardDescription className="text-base leading-relaxed">
-                Browse products, place orders, track deliveries in real-time, and rate your experience. Enjoy seamless shopping.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="hover-elevate transition-all" data-testid="card-feature-support">
-            <CardHeader>
-              <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <MessageSquare className="w-7 h-7 text-primary" />
-              </div>
-              <CardTitle className="text-xl">Support Team</CardTitle>
-              <CardDescription className="text-base leading-relaxed">
-                Manage tickets, resolve disputes, and provide excellent support across all user interactions. Keep everyone satisfied.
-              </CardDescription>
-            </CardHeader>
-          </Card>
-
-          <Card className="hover-elevate transition-all" data-testid="card-feature-reviews">
-            <CardHeader>
-              <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
-                <Star className="w-7 h-7 text-primary" />
-              </div>
-              <CardTitle className="text-xl">Reviews & Ratings</CardTitle>
-              <CardDescription className="text-base leading-relaxed">
-                Build trust with comprehensive reviews for products, merchants, and delivery experiences. Transparent feedback system.
-              </CardDescription>
-            </CardHeader>
-          </Card>
+          {[
+            { icon: Package, title: "Suppliers", desc: "Manage your product catalog, track inventory, and fulfill orders from multiple merchants efficiently." },
+            { icon: ShoppingCart, title: "Merchants", desc: "Curate products from suppliers, run your storefront, and manage customer orders with ease." },
+            { icon: Truck, title: "Delivery Drivers", desc: "View assigned deliveries, optimize routes, update status in real-time, and capture proof of delivery." },
+            { icon: Users, title: "Customers", desc: "Browse products, place orders, track deliveries in real-time, and rate your experience." },
+            { icon: MessageSquare, title: "Support Team", desc: "Manage tickets, resolve disputes, and provide excellent support across all user interactions." },
+            { icon: Star, title: "Reviews & Ratings", desc: "Build trust with comprehensive reviews for products, merchants, and delivery experiences." },
+          ].map((feature, i) => (
+            <Card key={i} className="hover-elevate transition-all">
+              <CardHeader>
+                <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                  <feature.icon className="w-7 h-7 text-primary" />
+                </div>
+                <CardTitle className="text-xl">{feature.title}</CardTitle>
+                <CardDescription className="text-base leading-relaxed">{feature.desc}</CardDescription>
+              </CardHeader>
+            </Card>
+          ))}
         </div>
       </section>
 
@@ -135,12 +263,12 @@ export default function Landing() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="space-y-6">
               {[
-                { icon: CheckCircle2, title: "Real-Time Tracking", desc: "Monitor orders and deliveries from start to finish" },
-                { icon: CheckCircle2, title: "Dual Order Workflows", desc: "Support both B2B and B2C order processing" },
-                { icon: CheckCircle2, title: "Built-in Payments", desc: "PayPal integration for secure transactions" }
+                { title: "Real-Time Tracking", desc: "Monitor orders and deliveries from start to finish" },
+                { title: "Dual Order Workflows", desc: "Support both B2B and B2C order processing" },
+                { title: "Built-in Payments", desc: "PayPal integration for secure transactions" }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4">
-                  <item.icon className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                   <div>
                     <h4 className="font-semibold text-lg mb-1">{item.title}</h4>
                     <p className="text-muted-foreground">{item.desc}</p>
@@ -150,12 +278,12 @@ export default function Landing() {
             </div>
             <div className="space-y-6">
               {[
-                { icon: CheckCircle2, title: "Internal Messaging", desc: "Communicate seamlessly with all participants" },
-                { icon: CheckCircle2, title: "Customer Support", desc: "Dedicated ticket system for issue resolution" },
-                { icon: CheckCircle2, title: "Analytics & Insights", desc: "Data-driven decisions with real-time dashboards" }
+                { title: "Internal Messaging", desc: "Communicate seamlessly with all participants" },
+                { title: "Customer Support", desc: "Dedicated ticket system for issue resolution" },
+                { title: "Analytics & Insights", desc: "Data-driven decisions with real-time dashboards" }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4">
-                  <item.icon className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+                  <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
                   <div>
                     <h4 className="font-semibold text-lg mb-1">{item.title}</h4>
                     <p className="text-muted-foreground">{item.desc}</p>
@@ -178,7 +306,7 @@ export default function Landing() {
             <a href="/api/login">Start Your Journey <ArrowRight className="w-4 h-4" /></a>
           </Button>
           <Button size="lg" variant="outline" asChild>
-            <a href="#features">Explore Features</a>
+            <a href="#products">Explore Products</a>
           </Button>
         </div>
       </section>
@@ -195,7 +323,7 @@ export default function Landing() {
               <h4 className="font-semibold mb-4 text-sm">Product</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="#features" className="hover:text-foreground transition">Features</a></li>
-                <li><a href="#" className="hover:text-foreground transition">Pricing</a></li>
+                <li><a href="#products" className="hover:text-foreground transition">Products</a></li>
               </ul>
             </div>
             <div>

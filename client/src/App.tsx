@@ -37,11 +37,6 @@ import { Badge } from "@/components/ui/badge";
 function AppContent() {
   const { user, isAuthenticated, isLoading } = useAuth();
   
-  const style = {
-    "--sidebar-width": "16rem",
-    "--sidebar-width-icon": "3rem",
-  };
-
   if (isLoading) {
     return <div className="flex items-center justify-center h-screen">Loading...</div>;
   }
@@ -54,6 +49,11 @@ function AppContent() {
       </Switch>
     );
   }
+
+  const style = {
+    "--sidebar-width": "16rem",
+    "--sidebar-width-icon": "3rem",
+  };
 
   const getDashboard = () => {
     switch (user.role) {
