@@ -110,7 +110,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      const validatedData = insertProductSchema.parse({ ...req.body, supplierId });
+      const validatedData = insertProductSchema.parse({ ...req.body, supplierId, isActive: true });
       const product = await storage.createProduct(validatedData);
       res.status(201).json(product);
     } catch (error) {
