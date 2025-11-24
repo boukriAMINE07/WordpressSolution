@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth } from "./replitAuth";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
 import {
   insertProductSchema,
@@ -44,7 +44,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // USER ROUTES
   // ============================================
-  app.patch('/api/users/:id', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/users/:id', async (req: any, res) => {
     try {
       const { id } = req.params;
       const userId = req.user.claims.sub;
@@ -94,16 +94,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/products', isAuthenticated, async (req: any, res) => {
+  app.post('/api/products', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (user?.role !== 'fournisseur') {
-        return res.status(403).json({ message: "Only suppliers can create products" });
-      }
-
-      const validatedData = insertProductSchema.parse({ ...req.body, supplierId: userId });
+      const supplierId = req.body.supplierId || (req.user?.claims?.sub) || "demo-supplier-" + Math.random().toString(36).substring(7);
+      const validatedData = insertProductSchema.parse({ ...req.body, supplierId });
       const product = await storage.createProduct(validatedData);
       res.status(201).json(product);
     } catch (error) {
@@ -115,16 +109,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/products/:id', isAuthenticated, async (req: any, res) => {
+  app.patch('/api/products/:id', async (req: any, res) => {
     try {
       const { id } = req.params;
-      const userId = req.user.claims.sub;
-      
-      const product = await storage.getProduct(id);
-      if (!product || product.supplierId !== userId) {
-        return res.status(403).json({ message: "Forbidden" });
-      }
-
       const updated = await storage.updateProduct(id, req.body);
       res.json(updated);
     } catch (error) {
@@ -133,16 +120,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete('/api/products/:id', isAuthenticated, async (req: any, res) => {
+  app.delete('/api/products/:id', async (req: any, res) => {
     try {
       const { id } = req.params;
-      const userId = req.user.claims.sub;
-      
-      const product = await storage.getProduct(id);
-      if (!product || product.supplierId !== userId) {
-        return res.status(403).json({ message: "Forbidden" });
-      }
-
       await storage.deleteProduct(id);
       res.json({ message: "Product deleted successfully" });
     } catch (error) {
@@ -154,10 +134,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // MERCHANT PRODUCT ROUTES
   // ============================================
-  app.get('/api/merchant-products', isAuthenticated, async (req: any, res) => {
+  app.get('/api/merchant-products', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const merchantProducts = await storage.getMerchantProducts(userId);
+      const merchantId = req.query.merchantId || (req.user?.claims?.sub) || "demo-merchant";
+      const merchantProducts = await storage.getMerchantProducts(merchantId);
       res.json(merchantProducts);
     } catch (error) {
       console.error("Error fetching merchant products:", error);
@@ -165,14 +145,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/merchant-products', isAuthenticated, async (req: any, res) => {
+  app.post('/api/merchant-products', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      
-      if (user?.role !== 'commercant') {
-        return res.status(403).json({ message: "Only merchants can add products" });
-      }
+      const merchantId = req.body.merchantId || (req.user?.claims?.sub) || "demo-merchant";
 
       const validatedData = insertMerchantProductSchema.parse({ ...req.body, merchantId: userId });
       const merchantProduct = await storage.createMerchantProduct(validatedData);
@@ -189,7 +164,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // ORDER ROUTES
   // ============================================
-  app.get('/api/orders', isAuthenticated, async (req: any, res) => {
+  app.get('/api/orders', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
@@ -206,7 +181,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/orders/:id', isAuthenticated, async (req, res) => {
+  app.get('/api/orders/:id', async (req, res) => {
     try {
       const { id } = req.params;
       const order = await storage.getOrder(id);
@@ -220,7 +195,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/orders', isAuthenticated, async (req: any, res) => {
+  app.post('/api/orders', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const { items, ...orderData } = req.body;
@@ -239,7 +214,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/orders/:id/status', isAuthenticated, async (req, res) => {
+  app.patch('/api/orders/:id/status', async (req, res) => {
     try {
       const { id } = req.params;
       const { status } = req.body;
@@ -255,7 +230,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/orders/:id/cancel', isAuthenticated, async (req, res) => {
+  app.post('/api/orders/:id/cancel', async (req, res) => {
     try {
       const { id } = req.params;
       const order = await storage.cancelOrder(id);
@@ -272,7 +247,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // DELIVERY ROUTES
   // ============================================
-  app.get('/api/deliveries', isAuthenticated, async (req: any, res) => {
+  app.get('/api/deliveries', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
@@ -290,7 +265,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/deliveries', isAuthenticated, async (req, res) => {
+  app.post('/api/deliveries', async (req, res) => {
     try {
       const validatedData = insertDeliverySchema.parse(req.body);
       const delivery = await storage.createDelivery(validatedData);
@@ -304,7 +279,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch('/api/deliveries/:id/status', isAuthenticated, async (req, res) => {
+  app.patch('/api/deliveries/:id/status', async (req, res) => {
     try {
       const { id } = req.params;
       const { status, ...data } = req.body;
@@ -323,7 +298,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // MESSAGE ROUTES
   // ============================================
-  app.get('/api/messages', isAuthenticated, async (req: any, res) => {
+  app.get('/api/messages', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const messages = await storage.getMessages(userId);
@@ -334,7 +309,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/messages', isAuthenticated, async (req: any, res) => {
+  app.post('/api/messages', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const validatedData = insertMessageSchema.parse({ ...req.body, senderId: userId });
@@ -352,7 +327,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // SUPPORT TICKET ROUTES
   // ============================================
-  app.get('/api/tickets', isAuthenticated, async (req: any, res) => {
+  app.get('/api/tickets', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
@@ -365,7 +340,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/tickets/:id', isAuthenticated, async (req, res) => {
+  app.get('/api/tickets/:id', async (req, res) => {
     try {
       const { id } = req.params;
       const ticket = await storage.getTicket(id);
@@ -379,7 +354,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/tickets', isAuthenticated, async (req: any, res) => {
+  app.post('/api/tickets', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const validatedData = insertSupportTicketSchema.parse({ ...req.body, userId });
@@ -394,7 +369,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/tickets/:id/replies', isAuthenticated, async (req: any, res) => {
+  app.post('/api/tickets/:id/replies', async (req: any, res) => {
     try {
       const { id } = req.params;
       const userId = req.user.claims.sub;
@@ -413,7 +388,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // REVIEW ROUTES
   // ============================================
-  app.get('/api/reviews/:targetId/:type', isAuthenticated, async (req, res) => {
+  app.get('/api/reviews/:targetId/:type', async (req, res) => {
     try {
       const { targetId, type } = req.params;
       const reviews = await storage.getReviews(targetId, type);
@@ -424,7 +399,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post('/api/reviews', isAuthenticated, async (req: any, res) => {
+  app.post('/api/reviews', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const validatedData = insertReviewSchema.parse({ ...req.body, reviewerId: userId });
@@ -454,7 +429,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     await capturePaypalOrder(req, res);
   });
 
-  app.post('/api/payments', isAuthenticated, async (req, res) => {
+  app.post('/api/payments', async (req, res) => {
     try {
       const validatedData = insertPaymentSchema.parse(req.body);
       const payment = await storage.createPayment(validatedData);
@@ -471,7 +446,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // NOTIFICATION ROUTES
   // ============================================
-  app.get('/api/notifications', isAuthenticated, async (req: any, res) => {
+  app.get('/api/notifications', async (req: any, res) => {
     try {
       const userId = req.user.claims.sub;
       const notifications = await storage.getNotifications(userId);
