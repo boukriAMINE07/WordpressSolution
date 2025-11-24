@@ -96,7 +96,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/products', async (req: any, res) => {
     try {
-      const supplierId = req.body.supplierId || (req.user?.claims?.sub) || "demo-supplier-" + Math.random().toString(36).substring(7);
+      let supplierId = req.body.supplierId || (req.user?.claims?.sub) || "demo-supplier";
+      
+      // Ensure the supplier user exists
+      let supplier = await storage.getUser(supplierId);
+      if (!supplier) {
+        supplier = await storage.upsertUser({
+          id: supplierId,
+          role: 'fournisseur',
+          email: `${supplierId}@marketplace.local`,
+          firstName: 'Demo',
+          lastName: 'Supplier'
+        });
+      }
+      
       const validatedData = insertProductSchema.parse({ ...req.body, supplierId });
       const product = await storage.createProduct(validatedData);
       res.status(201).json(product);
