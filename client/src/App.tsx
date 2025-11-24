@@ -8,6 +8,8 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
+import ProductDetail from "@/pages/product-detail";
+import MerchantShop from "@/pages/merchant-shop";
 import FournisseurDashboard from "@/pages/fournisseur-dashboard";
 import CommercantDashboard from "@/pages/commercant-dashboard";
 import LivreurDashboard from "@/pages/livreur-dashboard";
@@ -45,6 +47,8 @@ function AppContent() {
     return (
       <Switch>
         <Route path="/" component={Landing} />
+        <Route path="/product/:id" component={ProductDetail} />
+        <Route path="/merchant/:id" component={MerchantShop} />
         <Route component={NotFound} />
       </Switch>
     );

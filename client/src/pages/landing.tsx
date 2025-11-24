@@ -226,7 +226,7 @@ export default function Landing() {
 
               <div className="px-6 pb-4 mt-auto">
                 <Button className="w-full" size="sm" asChild>
-                  <a href="/">View Details</a>
+                  <a href={`/product/${product.id}`} data-testid={`button-view-details-${product.id}`}>View Details</a>
                 </Button>
               </div>
             </Card>
@@ -308,7 +308,7 @@ export default function Landing() {
                     </Badge>
                   </div>
                   <Button className="w-full" size="sm" asChild>
-                    <a href="/">Visit Shop</a>
+                    <a href={`/merchant/${merchant.id}`} data-testid={`button-visit-shop-${merchant.id}`}>Visit Shop</a>
                   </Button>
                 </div>
               </Card>
