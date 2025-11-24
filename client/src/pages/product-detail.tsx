@@ -2,8 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLocation } from "wouter";
-import { ShoppingCart, ArrowLeft, Star, Truck, Shield, ChevronRight } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
+import { ShoppingCart, ArrowLeft, Star, Truck, Shield } from "lucide-react";
 
 const SAMPLE_PRODUCTS = [
   { id: 1, name: "Wireless Headphones", price: 89.99, category: "electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&h=500&fit=crop", supplier: "TechCorp", rating: 4.5, reviews: 234, stock: 45, shipping: "free", description: "Premium wireless headphones with noise cancellation and 30-hour battery life. Perfect for music lovers and professionals." },
@@ -17,8 +16,7 @@ const SAMPLE_PRODUCTS = [
 ];
 
 export default function ProductDetail() {
-  const [location, setLocation] = useLocation();
-  const { isAuthenticated } = useAuth();
+  const [location] = useLocation();
   
   const productId = parseInt(location.split('/').pop() || '1');
   const product = SAMPLE_PRODUCTS.find(p => p.id === productId);
@@ -45,11 +43,9 @@ export default function ProductDetail() {
             <a href="/" data-testid="button-back"><ArrowLeft className="w-4 h-4" /> Back</a>
           </Button>
           <div className="text-sm text-muted-foreground">Product Details</div>
-          {isAuthenticated && (
-            <Button asChild>
-              <a href="/api/login">Dashboard</a>
-            </Button>
-          )}
+          <Button asChild>
+            <a href="/api/login">Dashboard</a>
+          </Button>
         </div>
       </header>
 

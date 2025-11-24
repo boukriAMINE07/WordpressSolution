@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLocation } from "wouter";
 import { ArrowLeft, Star, MapPin, Package } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
 
 const MERCHANTS = [
   { id: 1, name: "TechCorp Electronics", location: "Silicon Valley, CA", rating: 4.8, products: 245, image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=300&fit=crop" },
@@ -24,8 +23,7 @@ const SAMPLE_PRODUCTS = [
 ];
 
 export default function MerchantShop() {
-  const [location, setLocation] = useLocation();
-  const { isAuthenticated } = useAuth();
+  const [location] = useLocation();
   
   const merchantId = parseInt(location.split('/').pop() || '1');
   const merchant = MERCHANTS.find(m => m.id === merchantId);
@@ -53,11 +51,9 @@ export default function MerchantShop() {
             <a href="/" data-testid="button-back"><ArrowLeft className="w-4 h-4" /> Back</a>
           </Button>
           <div className="text-sm text-muted-foreground">Merchant Shop</div>
-          {isAuthenticated && (
-            <Button asChild>
-              <a href="/api/login">Dashboard</a>
-            </Button>
-          )}
+          <Button asChild>
+            <a href="/api/login">Dashboard</a>
+          </Button>
         </div>
       </header>
 
