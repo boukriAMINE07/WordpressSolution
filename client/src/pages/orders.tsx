@@ -1,14 +1,10 @@
-import { useEffect } from "react";
-import { useAuth } from "@/hooks/useAuth";
-import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Search, FileText, Eye } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 
 const statusColors: Record<string, string> = {
   en_preparation: "bg-blue-500",
@@ -25,44 +21,12 @@ const statusLabels: Record<string, string> = {
 };
 
 export default function Orders() {
-  const { user, isAuthenticated, isLoading: authLoading } = useAuth();
-  const { toast } = useToast();
-
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        // No login required;
-      }, 500);
-    }
-  }, [isAuthenticated, authLoading, toast]);
-
-  if (authLoading) {
-    return (
-      <div className="p-6 space-y-6">
-        <Skeleton className="h-10 w-64" />
-        <Skeleton className="h-64 w-full" />
-      </div>
-    );
-  }
-
-  if (!user) return null;
-
-  const getPageTitle = () => {
-    if (user.role === 'fournisseur') return "Orders from Merchants";
-    if (user.role === 'commercant') return "Customer Orders";
-    return "My Orders";
-  };
 
   return (
     <div className="p-6 space-y-6">
       <div>
         <h1 className="text-3xl font-semibold" data-testid="heading-orders">
-          {getPageTitle()}
+          My Orders
         </h1>
         <p className="text-muted-foreground mt-1">
           Track and manage all orders
