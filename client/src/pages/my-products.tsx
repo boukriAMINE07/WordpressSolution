@@ -8,7 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Plus, Search, Package, Edit, Trash2, DollarSign, Loader2 } from "lucide-react";
+import { Plus, Search, Package, Edit, Trash2, DollarSign, Loader2, Image, X } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 
@@ -17,7 +18,21 @@ export default function MyProducts() {
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
-  const [formData, setFormData] = useState({ name: "", price: "", stock: "", description: "" });
+  const [formData, setFormData] = useState({ 
+    name: "", 
+    price: "", 
+    stock: "", 
+    description: "",
+    brand: "",
+    sku: "",
+    specifications: "",
+    weight: "",
+    dimensions: "",
+    warranty: "",
+    imageUrl: "",
+    images: [] as string[]
+  });
+  const [imageInput, setImageInput] = useState("");
 
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['/api/products'],
@@ -32,14 +47,26 @@ export default function MyProducts() {
     mutationFn: async (data: typeof formData) => {
       return apiRequest('POST', '/api/products', {
         name: data.name,
+        brand: data.brand || null,
+        sku: data.sku || null,
         price: parseFloat(data.price),
         stock: parseInt(data.stock),
         description: data.description || null,
+        specifications: data.specifications || null,
+        weight: data.weight || null,
+        dimensions: data.dimensions || null,
+        warranty: data.warranty || null,
+        imageUrl: data.imageUrl || null,
+        images: data.images.length > 0 ? data.images : null,
       });
     },
     onSuccess: () => {
       toast({ title: t("common.success"), description: t("messages.productCreatedSuccessfully") });
-      setFormData({ name: "", price: "", stock: "", description: "" });
+      setFormData({ 
+        name: "", price: "", stock: "", description: "", brand: "", sku: "", 
+        specifications: "", weight: "", dimensions: "", warranty: "", imageUrl: "", images: [] 
+      });
+      setImageInput("");
       setIsDialogOpen(false);
       queryClient.invalidateQueries({ queryKey: ['/api/products'] });
     },
@@ -58,6 +85,17 @@ export default function MyProducts() {
       return;
     }
     createProductMutation.mutate(formData);
+  };
+
+  const handleAddImage = () => {
+    if (imageInput.trim()) {
+      setFormData({...formData, images: [...formData.images, imageInput]});
+      setImageInput("");
+    }
+  };
+
+  const handleRemoveImage = (index: number) => {
+    setFormData({...formData, images: formData.images.filter((_, i) => i !== index)});
   };
 
   return (
@@ -85,7 +123,8 @@ export default function MyProducts() {
                 {t("products.createNewProductInStore")}
               </DialogDescription>
             </DialogHeader>
-            <div className="space-y-4 py-4">
+            <div className="space-y-4 py-4 max-h-[60vh] overflow-y-auto">
+              {/* Basic Info */}
               <div className="space-y-2">
                 <Label htmlFor="name">{t("forms.productName")} *</Label>
                 <Input 
@@ -96,12 +135,38 @@ export default function MyProducts() {
                   data-testid="input-product-name" 
                 />
               </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="brand">Brand</Label>
+                  <Input 
+                    id="brand" 
+                    placeholder="e.g., Apple, Samsung" 
+                    value={formData.brand}
+                    onChange={(e) => setFormData({...formData, brand: e.target.value})}
+                    data-testid="input-product-brand" 
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="sku">SKU/Product Code</Label>
+                  <Input 
+                    id="sku" 
+                    placeholder="e.g., PROD-001" 
+                    value={formData.sku}
+                    onChange={(e) => setFormData({...formData, sku: e.target.value})}
+                    data-testid="input-product-sku" 
+                  />
+                </div>
+              </div>
+
+              {/* Pricing & Stock */}
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <Label htmlFor="price">{t("forms.productPrice")} ($) *</Label>
                   <Input 
                     id="price" 
                     type="number" 
+                    step="0.01"
                     placeholder={t("forms.enterProductPrice")} 
                     value={formData.price}
                     onChange={(e) => setFormData({...formData, price: e.target.value})}
@@ -120,15 +185,117 @@ export default function MyProducts() {
                   />
                 </div>
               </div>
+
+              {/* Description & Specifications */}
               <div className="space-y-2">
                 <Label htmlFor="description">{t("forms.productDescription")}</Label>
                 <Textarea 
                   id="description" 
-                  placeholder={t("forms.enterProductDescription")} 
+                  placeholder="Describe your product..." 
                   value={formData.description}
                   onChange={(e) => setFormData({...formData, description: e.target.value})}
                   data-testid="textarea-product-description" 
+                  className="min-h-20"
                 />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="specifications">Specifications/Features</Label>
+                <Textarea 
+                  id="specifications" 
+                  placeholder="List features, specs, materials, etc." 
+                  value={formData.specifications}
+                  onChange={(e) => setFormData({...formData, specifications: e.target.value})}
+                  data-testid="textarea-product-specs"
+                  className="min-h-16"
+                />
+              </div>
+
+              {/* Physical Attributes */}
+              <div className="grid grid-cols-3 gap-4">
+                <div className="space-y-2">
+                  <Label htmlFor="weight">Weight</Label>
+                  <Input 
+                    id="weight" 
+                    placeholder="e.g., 1.5 kg" 
+                    value={formData.weight}
+                    onChange={(e) => setFormData({...formData, weight: e.target.value})}
+                    data-testid="input-product-weight" 
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="dimensions">Dimensions</Label>
+                  <Input 
+                    id="dimensions" 
+                    placeholder="e.g., 10x20x30 cm" 
+                    value={formData.dimensions}
+                    onChange={(e) => setFormData({...formData, dimensions: e.target.value})}
+                    data-testid="input-product-dimensions" 
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="warranty">Warranty</Label>
+                  <Input 
+                    id="warranty" 
+                    placeholder="e.g., 2 years" 
+                    value={formData.warranty}
+                    onChange={(e) => setFormData({...formData, warranty: e.target.value})}
+                    data-testid="input-product-warranty" 
+                  />
+                </div>
+              </div>
+
+              {/* Images */}
+              <div className="space-y-2">
+                <Label htmlFor="imageUrl">Main Image URL</Label>
+                <Input 
+                  id="imageUrl" 
+                  placeholder="https://example.com/image.jpg" 
+                  value={formData.imageUrl}
+                  onChange={(e) => setFormData({...formData, imageUrl: e.target.value})}
+                  data-testid="input-product-image-url" 
+                />
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="images">Additional Images</Label>
+                <div className="flex gap-2">
+                  <Input 
+                    id="images" 
+                    placeholder="Paste image URL and click Add" 
+                    value={imageInput}
+                    onChange={(e) => setImageInput(e.target.value)}
+                    onKeyPress={(e) => e.key === 'Enter' && handleAddImage()}
+                    data-testid="input-product-images" 
+                  />
+                  <Button 
+                    type="button" 
+                    size="sm" 
+                    variant="outline"
+                    onClick={handleAddImage}
+                    data-testid="button-add-image"
+                  >
+                    <Plus className="w-4 h-4" />
+                  </Button>
+                </div>
+                {formData.images.length > 0 && (
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {formData.images.map((img, idx) => (
+                      <div key={idx} className="flex items-center gap-2 bg-muted p-2 rounded-md text-sm">
+                        <Image className="w-4 h-4" />
+                        <span className="truncate max-w-[150px]">{img.substring(0, 20)}...</span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveImage(idx)}
+                          className="text-red-600 hover:text-red-700"
+                          data-testid={`button-remove-image-${idx}`}
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
             <DialogFooter>
@@ -185,6 +352,12 @@ export default function MyProducts() {
                 </div>
               </CardHeader>
               <CardContent className="space-y-3">
+                {product.brand && (
+                  <p className="text-sm text-muted-foreground"><strong>Brand:</strong> {product.brand}</p>
+                )}
+                {product.sku && (
+                  <p className="text-sm text-muted-foreground"><strong>SKU:</strong> {product.sku}</p>
+                )}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <DollarSign className="w-4 h-4 text-green-600" />
@@ -195,6 +368,12 @@ export default function MyProducts() {
                     <span className="font-semibold">{product.stock} {t("common.stock")}</span>
                   </div>
                 </div>
+                {product.weight && (
+                  <p className="text-xs text-muted-foreground">⚖️ {product.weight}</p>
+                )}
+                {product.warranty && (
+                  <p className="text-xs text-muted-foreground">🛡️ {product.warranty}</p>
+                )}
               </CardContent>
               <CardFooter className="gap-2 flex justify-end">
                 <Button variant="outline" size="sm" data-testid={`button-edit-${product.id}`}>

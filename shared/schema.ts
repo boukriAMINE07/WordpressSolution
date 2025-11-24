@@ -74,24 +74,39 @@ export const products = pgTable("products", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   supplierId: varchar("supplier_id").notNull().references(() => users.id),
   categoryId: varchar("category_id").references(() => productCategories.id),
+  sku: varchar("sku", { length: 100 }),
   name: varchar("name", { length: 255 }).notNull(),
+  brand: varchar("brand", { length: 255 }),
   description: text("description"),
+  specifications: text("specifications"), // Detailed specs/features
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
   stock: integer("stock").default(0).notNull(),
   imageUrl: varchar("image_url", { length: 500 }),
-  images: text("images").array(), // Additional product images
+  images: text("images").array(), // Additional product images (JSON array of URLs)
+  weight: varchar("weight", { length: 50 }), // e.g., "1.5 kg"
+  dimensions: varchar("dimensions", { length: 100 }), // e.g., "10x20x30 cm"
+  warranty: varchar("warranty", { length: 100 }),
+  rating: decimal("rating", { precision: 3, scale: 2 }).default("0"),
+  reviewCount: integer("review_count").default(0).notNull(),
   isActive: boolean("is_active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at").defaultNow().notNull(),
 });
 
 export const insertProductSchema = createInsertSchema(products, {
+  sku: z.string().max(100).optional(),
   name: z.string().min(1).max(255),
+  brand: z.string().max(255).optional(),
   description: z.string().optional(),
+  specifications: z.string().optional(),
   price: z.union([z.string().regex(/^\d+(\.\d{1,2})?$/), z.number()]).transform(val => typeof val === 'string' ? val : val.toString()),
   stock: z.union([z.number().int().min(0), z.string().transform(v => parseInt(v))]).transform(val => typeof val === 'string' ? parseInt(val) : val),
   imageUrl: z.string().url().optional(),
-}).omit({ id: true, createdAt: true, updatedAt: true });
+  images: z.string().array().optional(),
+  weight: z.string().max(50).optional(),
+  dimensions: z.string().max(100).optional(),
+  warranty: z.string().max(100).optional(),
+}).omit({ id: true, rating: true, reviewCount: true, createdAt: true, updatedAt: true });
 
 export type InsertProduct = z.infer<typeof insertProductSchema>;
 export type Product = typeof products.$inferSelect;
