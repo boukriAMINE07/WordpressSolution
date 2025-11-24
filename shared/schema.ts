@@ -88,8 +88,8 @@ export const products = pgTable("products", {
 export const insertProductSchema = createInsertSchema(products, {
   name: z.string().min(1).max(255),
   description: z.string().optional(),
-  price: z.string().regex(/^\d+(\.\d{1,2})?$/),
-  stock: z.number().int().min(0),
+  price: z.union([z.string().regex(/^\d+(\.\d{1,2})?$/), z.number()]).transform(val => typeof val === 'string' ? val : val.toString()),
+  stock: z.union([z.number().int().min(0), z.string().transform(v => parseInt(v))]).transform(val => typeof val === 'string' ? parseInt(val) : val),
   imageUrl: z.string().url().optional(),
 }).omit({ id: true, createdAt: true, updatedAt: true });
 
