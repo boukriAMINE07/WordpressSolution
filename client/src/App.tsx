@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { useAuth } from "@/hooks/useAuth";
+import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import Landing from "@/pages/landing";
 import ProductDetail from "@/pages/product-detail";
@@ -46,10 +47,11 @@ import { useState } from "react";
 
 function AppContent() {
   const { user, isLoading } = useAuth();
+  const { t } = useLanguage();
   const [selectedRole, setSelectedRole] = useState(user?.role || 'client');
   
   if (isLoading) {
-    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+    return <div className="flex items-center justify-center h-screen">{t('loading')}</div>;
   }
 
   // Show landing page for guests
@@ -76,11 +78,11 @@ function AppContent() {
   };
 
   const roles = [
-    { value: 'fournisseur', label: 'Supplier' },
-    { value: 'commercant', label: 'Merchant' },
-    { value: 'livreur', label: 'Delivery Driver' },
-    { value: 'client', label: 'Customer' },
-    { value: 'charge_clientele', label: 'Support Team' },
+    { value: 'fournisseur', label: t('supplier') },
+    { value: 'commercant', label: t('merchant') },
+    { value: 'livreur', label: t('deliveryDriver') },
+    { value: 'client', label: t('customer') },
+    { value: 'charge_clientele', label: t('supportTeam') },
   ];
 
   const getRoleLabel = (role: string) => roles.find(r => r.value === role)?.label || 'Client';
@@ -120,7 +122,7 @@ function AppContent() {
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="start">
-                  <DropdownMenuLabel className="text-xs">Select Role</DropdownMenuLabel>
+                  <DropdownMenuLabel className="text-xs">{t('selectRole')}</DropdownMenuLabel>
                   <DropdownMenuSeparator />
                   {roles.map((role) => (
                     <DropdownMenuItem
@@ -168,13 +170,13 @@ function AppContent() {
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
                     <a href="/settings" data-testid="menu-settings">
-                      Settings
+                      {t('settings')}
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem asChild>
                     <a href="/api/logout" data-testid="menu-logout" onClick={() => { window.location.href = "/api/logout"; }}>
-                      Log out
+                      {t('logout')}
                     </a>
                   </DropdownMenuItem>
                 </DropdownMenuContent>

@@ -44,6 +44,12 @@ export const translations = {
     saveProduct: "Enregistrer le produit",
     deleteProduct: "Supprimer le produit",
     editProduct: "Modifier le produit",
+    selectRole: "Sélectionner le rôle",
+    supplier: "Fournisseur",
+    merchant: "Commerçant",
+    deliveryDriver: "Livreur",
+    customer: "Client",
+    supportTeam: "Équipe Support",
     
     // Forms
     productName: "Nom du produit",
@@ -104,6 +110,12 @@ export const translations = {
     saveProduct: "Save Product",
     deleteProduct: "Delete Product",
     editProduct: "Edit Product",
+    selectRole: "Select Role",
+    supplier: "Supplier",
+    merchant: "Merchant",
+    deliveryDriver: "Delivery Driver",
+    customer: "Customer",
+    supportTeam: "Support Team",
     
     // Forms
     productName: "Product Name",
@@ -164,6 +176,12 @@ export const translations = {
     saveProduct: "حفظ المنتج",
     deleteProduct: "حذف المنتج",
     editProduct: "تعديل المنتج",
+    selectRole: "اختر الدور",
+    supplier: "المورد",
+    merchant: "التاجر",
+    deliveryDriver: "السائق",
+    customer: "العميل",
+    supportTeam: "فريق الدعم",
     
     // Forms
     productName: "اسم المنتج",
