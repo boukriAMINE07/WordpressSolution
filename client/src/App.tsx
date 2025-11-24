@@ -34,10 +34,19 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 
-function Router() {
+function AppContent() {
   const { user, isAuthenticated, isLoading } = useAuth();
+  
+  const style = {
+    "--sidebar-width": "16rem",
+    "--sidebar-width-icon": "3rem",
+  };
 
-  if (isLoading || !isAuthenticated || !user) {
+  if (isLoading) {
+    return <div className="flex items-center justify-center h-screen">Loading...</div>;
+  }
+
+  if (!isAuthenticated || !user) {
     return (
       <Switch>
         <Route path="/" component={Landing} />
@@ -64,34 +73,6 @@ function Router() {
   };
 
   const DashboardComponent = getDashboard();
-
-  return (
-    <Switch>
-      <Route path="/" component={DashboardComponent} />
-      <Route path="/products" component={Products} />
-      <Route path="/orders" component={Orders} />
-      <Route path="/messages" component={Messages} />
-      <Route path="/deliveries" component={Deliveries} />
-      <Route path="/shop" component={Shop} />
-      <Route path="/catalog" component={Catalog} />
-      <Route path="/tickets" component={Tickets} />
-      <Route path="/settings" component={Settings} />
-      <Route component={NotFound} />
-    </Switch>
-  );
-}
-
-function AppContent() {
-  const { user, isAuthenticated, isLoading } = useAuth();
-  
-  const style = {
-    "--sidebar-width": "16rem",
-    "--sidebar-width-icon": "3rem",
-  };
-
-  if (isLoading || !isAuthenticated || !user) {
-    return <Router />;
-  }
 
   return (
     <SidebarProvider style={style as React.CSSProperties}>
@@ -146,7 +127,18 @@ function AppContent() {
             </div>
           </header>
           <main className="flex-1 overflow-y-auto bg-background">
-            <Router />
+            <Switch>
+              <Route path="/" component={DashboardComponent} />
+              <Route path="/products" component={Products} />
+              <Route path="/orders" component={Orders} />
+              <Route path="/messages" component={Messages} />
+              <Route path="/deliveries" component={Deliveries} />
+              <Route path="/shop" component={Shop} />
+              <Route path="/catalog" component={Catalog} />
+              <Route path="/tickets" component={Tickets} />
+              <Route path="/settings" component={Settings} />
+              <Route component={NotFound} />
+            </Switch>
           </main>
         </div>
       </div>
