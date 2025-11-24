@@ -81,7 +81,7 @@ export const products = pgTable("products", {
   specifications: text("specifications"), // Detailed specs/features
   price: decimal("price", { precision: 10, scale: 2 }).notNull(),
   stock: integer("stock").default(0).notNull(),
-  imageUrl: varchar("image_url", { length: 500 }),
+  imageUrl: text("image_url"), // Use text instead of varchar for longer URLs
   images: text("images").array(), // Additional product images (JSON array of URLs)
   weight: varchar("weight", { length: 50 }), // e.g., "1.5 kg"
   dimensions: varchar("dimensions", { length: 100 }), // e.g., "10x20x30 cm"
