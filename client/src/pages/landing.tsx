@@ -3,6 +3,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Badge } from "@/components/ui/badge";
 import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Zap, TrendingUp, MapPin, ShieldCheck } from "lucide-react";
 import { useState, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
 const CATEGORIES = [
@@ -74,6 +75,7 @@ const FEATURES = [
 ];
 
 export default function Landing() {
+  const { t } = useTranslation();
   const [selectedCategory, setSelectedCategory] = useState("all");
   const sliderRef = useRef(null);
   const [scrollPos, setScrollPos] = useState(0);
@@ -120,20 +122,20 @@ export default function Landing() {
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
                 <CheckCircle2 className="w-4 h-4 text-primary" />
-                <span className="text-sm font-medium">Trusted by 1000+ businesses</span>
+                <span className="text-sm font-medium">{t('landing.trustedBy')}</span>
               </div>
               <h2 className="text-5xl md:text-6xl font-semibold text-foreground mb-6 leading-tight">
-                Your Complete E-Commerce Ecosystem
+                {t('landing.heroTitle')}
               </h2>
               <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-                Connect suppliers, merchants, delivery drivers, and customers in one seamless platform. Manage inventory, process orders, track deliveries, and grow your business with real-time insights.
+                {t('landing.heroDesc')}
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" asChild data-testid="button-get-started" className="gap-2">
-                  <a href="/">Get Started <ArrowRight className="w-4 h-4" /></a>
+                  <a href="/">{t('buttons.getStarted')} <ArrowRight className="w-4 h-4" /></a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
-                  <a href="#products">Browse Products</a>
+                  <a href="#products">{t('buttons.browseProducts')}</a>
                 </Button>
               </div>
             </div>
@@ -154,8 +156,8 @@ export default function Landing() {
       {/* Products Section */}
       <section id="products" className="max-w-7xl mx-auto px-6 py-20 border-b">
         <div className="mb-12">
-          <h3 className="text-4xl font-semibold text-foreground mb-2">Featured Products</h3>
-          <p className="text-lg text-muted-foreground mb-8">Discover thousands of quality products from trusted sellers</p>
+          <h3 className="text-4xl font-semibold text-foreground mb-2">{t('landing.featuredProducts')}</h3>
+          <p className="text-lg text-muted-foreground mb-8">{t('landing.discoverProducts')}</p>
           
           {/* Category Filter */}
           <div className="flex gap-3 overflow-x-auto pb-4" data-testid="category-filters">
@@ -242,8 +244,8 @@ export default function Landing() {
       <section className="max-w-7xl mx-auto px-6 py-20 border-b">
         <div className="mb-12 flex items-center justify-between">
           <div>
-            <h3 className="text-4xl font-semibold text-foreground mb-2">Featured Merchants</h3>
-            <p className="text-lg text-muted-foreground">Shop from verified sellers across different categories</p>
+            <h3 className="text-4xl font-semibold text-foreground mb-2">{t('landing.featuredMerchants')}</h3>
+            <p className="text-lg text-muted-foreground">{t('landing.exploreMerchants')}</p>
           </div>
           <div className="flex gap-2">
             <Button
@@ -327,9 +329,9 @@ export default function Landing() {
       {/* Features Grid - Now with clickable links */}
       <section id="features" className="max-w-7xl mx-auto px-6 py-20 border-b">
         <div className="text-center mb-16">
-          <h3 className="text-4xl font-semibold text-foreground mb-4">Built for Every Role</h3>
+          <h3 className="text-4xl font-semibold text-foreground mb-4">{t('landing.features')}</h3>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Powerful tools designed specifically for each participant in your e-commerce ecosystem
+            {t('landing.whyChooseUs')}
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

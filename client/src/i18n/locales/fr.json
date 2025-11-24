@@ -48,7 +48,10 @@
     "merchant": "Commerçant",
     "deliveryDriver": "Livreur",
     "customer": "Client",
-    "supportTeam": "Équipe Support"
+    "supportTeam": "Équipe Support",
+    "getStarted": "Commencer",
+    "browseProducts": "Parcourir les produits",
+    "learnMore": "En savoir plus"
   },
   "forms": {
     "productName": "Nom du produit",
@@ -63,5 +66,30 @@
     "noOrders": "Aucune commande",
     "noMessages": "Aucun message",
     "createFirstProduct": "Créez votre premier produit pour commencer"
+  },
+  "landing": {
+    "title": "MarketHub",
+    "trustedBy": "Approuvé par 1000+ entreprises",
+    "heroTitle": "Votre écosystème e-commerce complet",
+    "heroDesc": "Connectez fournisseurs, commerçants, livreurs et clients sur une seule plateforme. Gérez l'inventaire, traitez les commandes, suivez les livraisons et développez votre entreprise avec des informations en temps réel.",
+    "featuredProducts": "Produits en vedette",
+    "discoverProducts": "Découvrez des milliers de produits de qualité auprès de vendeurs fiables",
+    "allCategories": "Toutes les catégories",
+    "electronics": "Électronique",
+    "fashion": "Mode",
+    "homeGarden": "Maison & Jardin",
+    "foodBeverages": "Alimentation & Boissons",
+    "beautyHealth": "Beauté & Santé",
+    "featuredMerchants": "Commerçants en vedette",
+    "exploreMerchants": "Explorez nos principaux partenaires marchands",
+    "suppliersDesc": "Gérez votre catalogue de produits, suivez l'inventaire et exécutez les commandes des fournisseurs.",
+    "merchantsDesc": "Organisez les produits des fournisseurs, gérez votre boutique en ligne et les clients.",
+    "driversDesc": "Consultez les livraisons assignées, optimisez les itinéraires et mettez à jour le statut en temps réel.",
+    "customersDesc": "Parcourez les produits, passez des commandes, suivez les livraisons et évaluez.",
+    "supportDesc": "Gérez les tickets, résolvez les litiges et fournissez un excellent support.",
+    "reviewsDesc": "Construisez la confiance avec des avis complets pour les produits, commerçants et livraisons.",
+    "features": "Caractéristiques",
+    "whyChooseUs": "Pourquoi nous choisir",
+    "footer": "Connectez vendeurs, acheteurs et livreurs pour créer un écosystème de commerce électronique efficace."
   }
 }

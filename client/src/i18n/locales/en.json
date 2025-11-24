@@ -48,7 +48,10 @@
     "merchant": "Merchant",
     "deliveryDriver": "Delivery Driver",
     "customer": "Customer",
-    "supportTeam": "Support Team"
+    "supportTeam": "Support Team",
+    "getStarted": "Get Started",
+    "browseProducts": "Browse Products",
+    "learnMore": "Learn More"
   },
   "forms": {
     "productName": "Product Name",
@@ -63,5 +66,30 @@
     "noOrders": "No orders",
     "noMessages": "No messages",
     "createFirstProduct": "Create your first product to get started"
+  },
+  "landing": {
+    "title": "MarketHub",
+    "trustedBy": "Trusted by 1000+ businesses",
+    "heroTitle": "Your Complete E-Commerce Ecosystem",
+    "heroDesc": "Connect suppliers, merchants, delivery drivers, and customers in one seamless platform. Manage inventory, process orders, track deliveries, and grow your business with real-time insights.",
+    "featuredProducts": "Featured Products",
+    "discoverProducts": "Discover thousands of quality products from trusted sellers",
+    "allCategories": "All Categories",
+    "electronics": "Electronics",
+    "fashion": "Fashion",
+    "homeGarden": "Home & Garden",
+    "foodBeverages": "Food & Beverages",
+    "beautyHealth": "Beauty & Health",
+    "featuredMerchants": "Featured Merchants",
+    "exploreMerchants": "Explore our top merchant partners",
+    "suppliersDesc": "Manage your product catalog, track inventory, and fulfill orders from suppliers.",
+    "merchantsDesc": "Curate products from suppliers, run your storefront, and manage customers.",
+    "driversDesc": "View assigned deliveries, optimize routes, update status in real-time, and capture proof of delivery.",
+    "customersDesc": "Browse products, place orders, track deliveries in real-time, and rate.",
+    "supportDesc": "Manage tickets, resolve disputes, and provide excellent support across.",
+    "reviewsDesc": "Build trust with comprehensive reviews for products, merchants, and delivery experiences.",
+    "features": "Features",
+    "whyChooseUs": "Why Choose Us",
+    "footer": "Connect sellers, buyers, and delivery partners to build an efficient e-commerce ecosystem."
   }
 }
