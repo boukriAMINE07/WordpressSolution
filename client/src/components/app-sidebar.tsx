@@ -86,8 +86,9 @@ const menuItems: Record<UserRole, Array<{ title: string; url: string; icon: any 
 
 export function AppSidebar({ user }: AppSidebarProps) {
   const [location] = useLocation();
-  const items = menuItems[user.role] || [];
-  const roleInfo = roleConfig[user.role];
+  const userRole = user?.role || 'client';
+  const items = menuItems[userRole] || [];
+  const roleInfo = roleConfig[userRole];
 
   return (
     <Sidebar>
