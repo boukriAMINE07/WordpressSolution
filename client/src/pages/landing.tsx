@@ -138,8 +138,8 @@ export default function Landing() {
             <div className="relative hidden md:block">
               <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-primary/10 rounded-2xl blur-2xl" />
               <img 
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=600&fit=crop"
-                alt="E-commerce platform"
+                src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?w=600&h=600&fit=crop"
+                alt="E-commerce shopping"
                 className="relative w-full h-auto rounded-2xl shadow-2xl object-cover"
               />
             </div>
