@@ -103,7 +103,7 @@ export default function Landing() {
             <h1 className="text-2xl font-semibold">MarketHub</h1>
           </div>
           <Button asChild data-testid="button-login">
-            <a href="/api/login">Dashboard</a>
+            <a href="/">Dashboard</a>
           </Button>
         </div>
       </header>
@@ -126,7 +126,7 @@ export default function Landing() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Button size="lg" asChild data-testid="button-get-started" className="gap-2">
-                  <a href="/api/login">Get Started <ArrowRight className="w-4 h-4" /></a>
+                  <a href="/">Get Started <ArrowRight className="w-4 h-4" /></a>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
                   <a href="#products">Browse Products</a>

@@ -154,7 +154,7 @@ export default function ProductDetail() {
 
             {/* CTA */}
             <Button size="lg" className="w-full h-12 text-base gap-2" asChild data-testid={`button-add-to-cart-${product.id}`}>
-              <a href="/api/login">
+              <a href="/">
                 <ShoppingCart className="w-5 h-5" />
                 Add to Cart & Checkout
               </a>

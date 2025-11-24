@@ -22,7 +22,7 @@ export default function FournisseurDashboard() {
         variant: "destructive",
       });
       setTimeout(() => {
-        window.location.href = "/api/login";
+        // No login required;
       }, 500);
     }
   }, [isAuthenticated, authLoading, toast]);

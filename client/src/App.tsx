@@ -43,23 +43,13 @@ function AppContent() {
     return <div className="flex items-center justify-center h-screen">Loading...</div>;
   }
 
-  if (!isAuthenticated || !user) {
-    return (
-      <Switch>
-        <Route path="/" component={Landing} />
-        <Route path="/product/:id" component={ProductDetail} />
-        <Route path="/merchant/:id" component={MerchantShop} />
-        <Route path="/:path*" component={NotFound} />
-      </Switch>
-    );
-  }
-
   const style = {
     "--sidebar-width": "16rem",
     "--sidebar-width-icon": "3rem",
   };
 
   const getDashboard = () => {
+    if (!user) return ClientDashboard;
     switch (user.role) {
       case 'fournisseur':
         return FournisseurDashboard;
@@ -72,7 +62,7 @@ function AppContent() {
       case 'charge_clientele':
         return SupportDashboard;
       default:
-        return FournisseurDashboard;
+        return ClientDashboard;
     }
   };
 
@@ -81,7 +71,7 @@ function AppContent() {
   return (
     <SidebarProvider style={style as React.CSSProperties}>
       <div className="flex h-screen w-full">
-        <AppSidebar user={user} />
+        <AppSidebar user={user || undefined} />
         <div className="flex flex-col flex-1 overflow-hidden">
           <header className="flex items-center justify-between px-6 py-3 border-b bg-background">
             <SidebarTrigger data-testid="button-sidebar-toggle" />
@@ -92,42 +82,50 @@ function AppContent() {
                   0
                 </Badge>
               </Button>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className="relative h-10 w-10 rounded-full" data-testid="button-user-menu">
-                    <Avatar className="h-10 w-10">
-                      <AvatarImage src={user.profileImageUrl || undefined} />
-                      <AvatarFallback>
-                        {user.firstName?.[0]?.toUpperCase() || user.email?.[0]?.toUpperCase() || 'U'}
-                      </AvatarFallback>
-                    </Avatar>
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuLabel>
-                    <div className="flex flex-col space-y-1">
-                      <p className="text-sm font-medium leading-none">
-                        {user.firstName} {user.lastName}
-                      </p>
-                      <p className="text-xs leading-none text-muted-foreground">
-                        {user.email}
-                      </p>
-                    </div>
-                  </DropdownMenuLabel>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild>
-                    <a href="/settings" data-testid="menu-settings">
-                      Settings
-                    </a>
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem asChild>
-                    <a href="/api/logout" data-testid="menu-logout">
-                      Log out
-                    </a>
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              {user ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="relative h-10 w-10 rounded-full" data-testid="button-user-menu">
+                      <Avatar className="h-10 w-10">
+                        <AvatarImage src={user.profileImageUrl || undefined} />
+                        <AvatarFallback>
+                          {user.firstName?.[0]?.toUpperCase() || user.email?.[0]?.toUpperCase() || 'U'}
+                        </AvatarFallback>
+                      </Avatar>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuLabel>
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-medium leading-none">
+                          {user.firstName} {user.lastName}
+                        </p>
+                        <p className="text-xs leading-none text-muted-foreground">
+                          {user.email}
+                        </p>
+                      </div>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <a href="/settings" data-testid="menu-settings">
+                        Settings
+                      </a>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <a href="/api/logout" data-testid="menu-logout">
+                        Log out
+                      </a>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button variant="ghost" className="relative h-10 w-10 rounded-full" data-testid="button-user-menu-guest">
+                  <Avatar className="h-10 w-10">
+                    <AvatarFallback>G</AvatarFallback>
+                  </Avatar>
+                </Button>
+              )}
             </div>
           </header>
           <main className="flex-1 overflow-y-auto bg-background">
