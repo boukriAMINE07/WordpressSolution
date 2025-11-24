@@ -7,6 +7,8 @@ import NotFound from "@/pages/not-found";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { useAuth } from "@/hooks/useAuth";
+import { useLanguage } from "@/context/LanguageContext";
+import { LanguageSwitcher } from "@/components/language-switcher";
 import Landing from "@/pages/landing";
 import ProductDetail from "@/pages/product-detail";
 import MerchantShop from "@/pages/merchant-shop";
@@ -45,6 +47,7 @@ import { useState } from "react";
 
 function AppContent() {
   const { user, isLoading } = useAuth();
+  const { t } = useLanguage();
   const [selectedRole, setSelectedRole] = useState(user?.role || 'client');
   
   if (isLoading) {
