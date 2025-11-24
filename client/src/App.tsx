@@ -3,16 +3,154 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
+import { useAuth } from "@/hooks/useAuth";
 import NotFound from "@/pages/not-found";
+import Landing from "@/pages/landing";
+import FournisseurDashboard from "@/pages/fournisseur-dashboard";
+import CommercantDashboard from "@/pages/commercant-dashboard";
+import LivreurDashboard from "@/pages/livreur-dashboard";
+import ClientDashboard from "@/pages/client-dashboard";
+import SupportDashboard from "@/pages/support-dashboard";
+import Products from "@/pages/products";
+import Orders from "@/pages/orders";
+import Messages from "@/pages/messages";
+import Deliveries from "@/pages/deliveries";
+import Shop from "@/pages/shop";
+import Catalog from "@/pages/catalog";
+import Tickets from "@/pages/tickets";
+import Settings from "@/pages/settings";
+import { Bell, User } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Badge } from "@/components/ui/badge";
 
 function Router() {
+  const { user, isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading || !isAuthenticated || !user) {
+    return (
+      <Switch>
+        <Route path="/" component={Landing} />
+        <Route component={NotFound} />
+      </Switch>
+    );
+  }
+
+  const getDashboard = () => {
+    switch (user.role) {
+      case 'fournisseur':
+        return FournisseurDashboard;
+      case 'commercant':
+        return CommercantDashboard;
+      case 'livreur':
+        return LivreurDashboard;
+      case 'client':
+        return ClientDashboard;
+      case 'charge_clientele':
+        return SupportDashboard;
+      default:
+        return FournisseurDashboard;
+    }
+  };
+
+  const DashboardComponent = getDashboard();
+
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={DashboardComponent} />
+      <Route path="/products" component={Products} />
+      <Route path="/orders" component={Orders} />
+      <Route path="/messages" component={Messages} />
+      <Route path="/deliveries" component={Deliveries} />
+      <Route path="/shop" component={Shop} />
+      <Route path="/catalog" component={Catalog} />
+      <Route path="/tickets" component={Tickets} />
+      <Route path="/settings" component={Settings} />
       <Route component={NotFound} />
     </Switch>
+  );
+}
+
+function AppContent() {
+  const { user, isAuthenticated, isLoading } = useAuth();
+  
+  const style = {
+    "--sidebar-width": "16rem",
+    "--sidebar-width-icon": "3rem",
+  };
+
+  if (isLoading || !isAuthenticated || !user) {
+    return <Router />;
+  }
+
+  return (
+    <SidebarProvider style={style as React.CSSProperties}>
+      <div className="flex h-screen w-full">
+        <AppSidebar user={user} />
+        <div className="flex flex-col flex-1 overflow-hidden">
+          <header className="flex items-center justify-between px-6 py-3 border-b bg-background">
+            <SidebarTrigger data-testid="button-sidebar-toggle" />
+            <div className="flex items-center gap-4">
+              <Button variant="ghost" size="icon" className="relative" data-testid="button-notifications">
+                <Bell className="w-5 h-5" />
+                <Badge className="absolute -top-1 -right-1 h-5 w-5 rounded-full p-0 flex items-center justify-center text-xs">
+                  0
+                </Badge>
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="relative h-10 w-10 rounded-full" data-testid="button-user-menu">
+                    <Avatar className="h-10 w-10">
+                      <AvatarImage src={user.profileImageUrl || undefined} />
+                      <AvatarFallback>
+                        {user.firstName?.[0]?.toUpperCase() || user.email?.[0]?.toUpperCase() || 'U'}
+                      </AvatarFallback>
+                    </Avatar>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>
+                    <div className="flex flex-col space-y-1">
+                      <p className="text-sm font-medium leading-none">
+                        {user.firstName} {user.lastName}
+                      </p>
+                      <p className="text-xs leading-none text-muted-foreground">
+                        {user.email}
+                      </p>
+                    </div>
+                  </DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <a href="/settings" data-testid="menu-settings">
+                      Settings
+                    </a>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <a href="/api/logout" data-testid="menu-logout">
+                      Log out
+                    </a>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </header>
+          <main className="flex-1 overflow-y-auto bg-background">
+            <Router />
+          </main>
+        </div>
+      </div>
+    </SidebarProvider>
   );
 }
 
@@ -20,8 +158,8 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
+        <AppContent />
         <Toaster />
-        <Router />
       </TooltipProvider>
     </QueryClientProvider>
   );
