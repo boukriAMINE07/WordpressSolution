@@ -3,6 +3,7 @@ import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/ca
 import { Badge } from "@/components/ui/badge";
 import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Zap, TrendingUp, MapPin, ShieldCheck } from "lucide-react";
 import { useState, useRef } from "react";
+import { LanguageSwitcher } from "@/components/language-switcher";
 
 const CATEGORIES = [
   { id: "all", name: "All Categories" },
@@ -102,9 +103,12 @@ export default function Landing() {
             </div>
             <h1 className="text-2xl font-semibold">MarketHub</h1>
           </div>
-          <Button asChild data-testid="button-login">
-            <a href="/">Dashboard</a>
-          </Button>
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher />
+            <Button asChild data-testid="button-login">
+              <a href="/">Dashboard</a>
+            </Button>
+          </div>
         </div>
       </header>
 
