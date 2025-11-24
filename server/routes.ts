@@ -25,8 +25,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // AUTH ROUTES
   // ============================================
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
+      // Return null for unauthenticated users (guests can browse)
+      if (!req.isAuthenticated() || !req.user?.claims?.sub) {
+        return res.json(null);
+      }
+      
       const userId = req.user.claims.sub;
       const user = await storage.getUser(userId);
       res.json(user);
