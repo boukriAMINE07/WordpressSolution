@@ -1,9 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Zap, TrendingUp, MapPin, ShieldCheck } from "lucide-react";
+import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Zap, TrendingUp, MapPin, ShieldCheck, Loader2 } from "lucide-react";
 import { useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useQuery } from "@tanstack/react-query";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
 const CATEGORIES = [
@@ -13,17 +14,6 @@ const CATEGORIES = [
   { id: "home", name: "Home & Garden" },
   { id: "food", name: "Food & Beverages" },
   { id: "beauty", name: "Beauty & Health" },
-];
-
-const SAMPLE_PRODUCTS = [
-  { id: 1, name: "Wireless Headphones", price: 89.99, category: "electronics", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.5, reviews: 234, stock: 45, shipping: "free" },
-  { id: 2, name: "Premium Denim Jacket", price: 129.99, category: "fashion", image: "https://images.unsplash.com/photo-1591047990852-258a0edad6f9?w=300&h=300&fit=crop", supplier: "FashionHub", rating: 4.8, reviews: 512, stock: 28, shipping: "paid" },
-  { id: 3, name: "Coffee Maker", price: 45.99, category: "home", image: "https://images.unsplash.com/photo-1517668808822-9ebb02ae2a0e?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.3, reviews: 189, stock: 67, shipping: "free" },
-  { id: 4, name: "Organic Coffee Beans", price: 15.99, category: "food", image: "https://images.unsplash.com/photo-1447933601403-0c6688e566e2?w=300&h=300&fit=crop", supplier: "FoodMart", rating: 4.7, reviews: 423, stock: 156, shipping: "free" },
-  { id: 5, name: "Skincare Set", price: 79.99, category: "beauty", image: "https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=300&h=300&fit=crop", supplier: "BeautyPro", rating: 4.6, reviews: 678, stock: 39, shipping: "free" },
-  { id: 6, name: "Smart Watch", price: 199.99, category: "electronics", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop", supplier: "TechCorp", rating: 4.9, reviews: 891, stock: 22, shipping: "free" },
-  { id: 7, name: "Yoga Mat", price: 34.99, category: "home", image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=300&h=300&fit=crop", supplier: "HomeGoods", rating: 4.4, reviews: 267, stock: 89, shipping: "free" },
-  { id: 8, name: "Running Shoes", price: 119.99, category: "fashion", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop", supplier: "SportGear", rating: 4.7, reviews: 445, stock: 51, shipping: "paid" },
 ];
 
 const MERCHANTS = [
@@ -80,9 +70,18 @@ export default function Landing() {
   const sliderRef = useRef(null);
   const [scrollPos, setScrollPos] = useState(0);
 
+  const { data: products = [], isLoading } = useQuery({
+    queryKey: ['/api/products'],
+    queryFn: async () => {
+      const res = await fetch('/api/products');
+      if (!res.ok) throw new Error('Failed to fetch products');
+      return res.json();
+    }
+  });
+
   const filteredProducts = selectedCategory === "all" 
-    ? SAMPLE_PRODUCTS 
-    : SAMPLE_PRODUCTS.filter(p => p.category === selectedCategory);
+    ? products 
+    : products.filter((p: any) => p.category === selectedCategory);
 
   const scroll = (direction) => {
     if (sliderRef.current) {
