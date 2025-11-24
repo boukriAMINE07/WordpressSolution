@@ -174,69 +174,78 @@ export default function Landing() {
         </div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {filteredProducts.map((product) => (
-            <Card key={product.id} className="hover-elevate overflow-hidden transition-all flex flex-col" data-testid={`product-card-${product.id}`}>
-              <div className="relative overflow-hidden h-48 bg-muted">
-                <img 
-                  src={product.image} 
-                  alt={product.name}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                <div className="absolute top-3 right-3 flex flex-col gap-2">
-                  <Badge variant="secondary" data-testid={`product-category-${product.id}`}>
-                    {CATEGORIES.find(c => c.id === product.category)?.name}
-                  </Badge>
-                  {product.shipping === "free" && (
-                    <Badge className="bg-green-600 hover:bg-green-700">Free Shipping</Badge>
-                  )}
-                </div>
-              </div>
-
-              <CardHeader className="pb-3">
-                <CardTitle className="text-lg line-clamp-2">{product.name}</CardTitle>
-                <CardDescription className="text-xs flex items-center gap-1 mt-1">
-                  <ShieldCheck className="w-3 h-3" />
-                  {product.supplier}
-                </CardDescription>
-              </CardHeader>
-
-              <div className="px-6 pb-3 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-2xl font-bold text-primary">${product.price}</span>
-                  <div className="flex items-center gap-1 bg-yellow-50 dark:bg-yellow-900/20 px-2 py-1 rounded">
-                    <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                    <span className="text-sm font-semibold">{product.rating}</span>
+        {isLoading ? (
+          <div className="flex items-center justify-center py-12">
+            <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
+          </div>
+        ) : filteredProducts.length === 0 ? (
+          <div className="text-center py-12">
+            <Package className="w-12 h-12 mx-auto mb-4 text-muted-foreground opacity-50" />
+            <p className="text-lg text-muted-foreground">No products available</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredProducts.map((product: any) => (
+              <Card key={product.id} className="hover-elevate overflow-hidden transition-all flex flex-col" data-testid={`product-card-${product.id}`}>
+                <div className="relative overflow-hidden h-48 bg-muted">
+                  <img 
+                    src={product.imageUrl || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop"} 
+                    alt={product.name}
+                    onError={(e) => { (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop"; }}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                  <div className="absolute top-3 right-3 flex flex-col gap-2">
+                    <Badge variant="secondary" data-testid={`product-category-${product.id}`}>
+                      {product.brand || "Product"}
+                    </Badge>
                   </div>
                 </div>
-                
-                <div className="flex items-center justify-between text-xs text-muted-foreground">
-                  <span>{product.reviews} reviews</span>
-                  <span className="flex items-center gap-1">
-                    <Zap className="w-3 h-3 text-orange-500" />
-                    {product.stock} in stock
-                  </span>
-                </div>
 
-                <div className="pt-1 pb-2">
-                  <div className="w-full bg-muted rounded-full h-1.5">
-                    <div 
-                      className="bg-green-500 h-1.5 rounded-full" 
-                      style={{ width: `${Math.min(product.stock / 100 * 100, 100)}%` }}
-                    />
+                <CardHeader className="pb-3">
+                  <CardTitle className="text-lg line-clamp-2">{product.name}</CardTitle>
+                  <CardDescription className="text-xs flex items-center gap-1 mt-1">
+                    <ShieldCheck className="w-3 h-3" />
+                    {product.sku || "SKU-001"}
+                  </CardDescription>
+                </CardHeader>
+
+                <div className="px-6 pb-3 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-2xl font-bold text-primary">${product.price}</span>
+                    <div className="flex items-center gap-1 bg-yellow-50 dark:bg-yellow-900/20 px-2 py-1 rounded">
+                      <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                      <span className="text-sm font-semibold">{product.rating || 0}</span>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-between text-xs text-muted-foreground">
+                    <span>{product.reviewCount || 0} reviews</span>
+                    <span className="flex items-center gap-1">
+                      <Zap className="w-3 h-3 text-orange-500" />
+                      {product.stock} in stock
+                    </span>
+                  </div>
+
+                  <div className="pt-1 pb-2">
+                    <div className="w-full bg-muted rounded-full h-1.5">
+                      <div 
+                        className="bg-green-500 h-1.5 rounded-full" 
+                        style={{ width: `${Math.min((product.stock / 100) * 100, 100)}%` }}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="px-6 pb-4 mt-auto">
-                <Button className="w-full" size="sm" asChild>
-                  <a href={`/product/${product.id}`} data-testid={`button-view-details-${product.id}`}>View Details</a>
-                </Button>
-              </div>
-            </Card>
-          ))}
-        </div>
+                <div className="px-6 pb-4 mt-auto">
+                  <Button className="w-full" size="sm" asChild>
+                    <a href={`/product/${product.id}`} data-testid={`button-view-details-${product.id}`}>View Details</a>
+                  </Button>
+                </div>
+              </Card>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Merchants Slider Section */}
