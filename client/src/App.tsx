@@ -23,7 +23,7 @@ import Shop from "@/pages/shop";
 import Catalog from "@/pages/catalog";
 import Tickets from "@/pages/tickets";
 import Settings from "@/pages/settings";
-import { Bell, User } from "lucide-react";
+import { Bell, User, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -35,9 +35,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
 
 function AppContent() {
   const { user, isAuthenticated, isLoading } = useAuth();
+  const [selectedRole, setSelectedRole] = useState(user?.role || 'client');
   
   if (isLoading) {
     return <div className="flex items-center justify-center h-screen">Loading...</div>;
@@ -60,8 +62,18 @@ function AppContent() {
     "--sidebar-width-icon": "3rem",
   };
 
+  const roles = [
+    { value: 'fournisseur', label: 'Supplier' },
+    { value: 'commercant', label: 'Merchant' },
+    { value: 'livreur', label: 'Delivery Driver' },
+    { value: 'client', label: 'Customer' },
+    { value: 'charge_clientele', label: 'Support Team' },
+  ];
+
+  const getRoleLabel = (role: string) => roles.find(r => r.value === role)?.label || 'Client';
+
   const getDashboard = () => {
-    switch (user.role) {
+    switch (selectedRole) {
       case 'fournisseur':
         return FournisseurDashboard;
       case 'commercant':
@@ -85,7 +97,31 @@ function AppContent() {
         <AppSidebar user={user} />
         <div className="flex flex-col flex-1 overflow-hidden">
           <header className="flex items-center justify-between px-6 py-3 border-b bg-background">
-            <SidebarTrigger data-testid="button-sidebar-toggle" />
+            <div className="flex items-center gap-4">
+              <SidebarTrigger data-testid="button-sidebar-toggle" />
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="outline" size="sm" className="gap-2" data-testid="button-role-selector">
+                    <span className="text-xs font-semibold uppercase">{getRoleLabel(selectedRole)}</span>
+                    <ChevronDown className="w-4 h-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start">
+                  <DropdownMenuLabel className="text-xs">Select Role</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  {roles.map((role) => (
+                    <DropdownMenuItem
+                      key={role.value}
+                      onClick={() => setSelectedRole(role.value)}
+                      className={selectedRole === role.value ? 'bg-primary/10' : ''}
+                      data-testid={`role-option-${role.value}`}
+                    >
+                      <span className={selectedRole === role.value ? 'font-semibold' : ''}>{role.label}</span>
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
             <div className="flex items-center gap-4">
               <Button variant="ghost" size="icon" className="relative" data-testid="button-notifications">
                 <Bell className="w-5 h-5" />
