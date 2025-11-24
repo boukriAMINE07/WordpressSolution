@@ -1,4 +1,4 @@
-import { useLanguage } from "@/context/LanguageContext";
+import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,7 +9,8 @@ import {
 import { Globe } from "lucide-react";
 
 export function LanguageSwitcher() {
-  const { language, setLanguage } = useLanguage();
+  const { i18n } = useTranslation();
+  const language = i18n.language;
 
   return (
     <DropdownMenu>
@@ -20,25 +21,25 @@ export function LanguageSwitcher() {
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem
-          onClick={() => setLanguage("FR")}
-          className={language === "FR" ? "bg-primary/10" : ""}
+          onClick={() => i18n.changeLanguage("fr")}
+          className={language === "fr" ? "bg-primary/10" : ""}
           data-testid="lang-fr"
         >
-          <span className={language === "FR" ? "font-semibold" : ""}>Français (FR)</span>
+          <span className={language === "fr" ? "font-semibold" : ""}>Français (FR)</span>
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => setLanguage("ENG")}
-          className={language === "ENG" ? "bg-primary/10" : ""}
-          data-testid="lang-eng"
+          onClick={() => i18n.changeLanguage("en")}
+          className={language === "en" ? "bg-primary/10" : ""}
+          data-testid="lang-en"
         >
-          <span className={language === "ENG" ? "font-semibold" : ""}>English (ENG)</span>
+          <span className={language === "en" ? "font-semibold" : ""}>English (ENG)</span>
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => setLanguage("AR")}
-          className={language === "AR" ? "bg-primary/10" : ""}
+          onClick={() => i18n.changeLanguage("ar")}
+          className={language === "ar" ? "bg-primary/10" : ""}
           data-testid="lang-ar"
         >
-          <span className={language === "AR" ? "font-semibold" : ""}>العربية (AR)</span>
+          <span className={language === "ar" ? "font-semibold" : ""}>العربية (AR)</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

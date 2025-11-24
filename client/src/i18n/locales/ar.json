@@ -1,0 +1,67 @@
+{
+  "common": {
+    "home": "الرئيسية",
+    "dashboard": "لوحة التحكم",
+    "products": "المنتجات",
+    "orders": "الطلبات",
+    "messages": "الرسائل",
+    "settings": "الإعدادات",
+    "logout": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "signup": "إنشاء حساب",
+    "search": "بحث",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "close": "إغلاق",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجاح"
+  },
+  "navigation": {
+    "suppliers": "الموردون",
+    "merchants": "التجار",
+    "drivers": "السائقون",
+    "customers": "العملاء",
+    "support": "الدعم",
+    "backoffice": "المكتب الخلفي"
+  },
+  "pages": {
+    "myProducts": "منتجاتي",
+    "myOrders": "طلباتي",
+    "shop": "متجر",
+    "catalog": "كتالوج",
+    "deliveries": "التسليمات",
+    "tickets": "التذاكر",
+    "reviews": "التقييمات"
+  },
+  "buttons": {
+    "addProduct": "إضافة منتج",
+    "createProduct": "إنشاء منتج",
+    "saveProduct": "حفظ المنتج",
+    "deleteProduct": "حذف المنتج",
+    "editProduct": "تعديل المنتج",
+    "selectRole": "اختر الدور",
+    "supplier": "المورد",
+    "merchant": "التاجر",
+    "deliveryDriver": "السائق",
+    "customer": "العميل",
+    "supportTeam": "فريق الدعم"
+  },
+  "forms": {
+    "productName": "اسم المنتج",
+    "productPrice": "السعر",
+    "productStock": "المخزون",
+    "productDescription": "الوصف",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور"
+  },
+  "messages": {
+    "noProducts": "لا توجد منتجات",
+    "noOrders": "لا توجد طلبات",
+    "noMessages": "لا توجد رسائل",
+    "createFirstProduct": "أنشئ منتجك الأول للبدء"
+  }
+}

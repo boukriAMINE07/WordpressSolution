@@ -1,0 +1,67 @@
+{
+  "common": {
+    "home": "Accueil",
+    "dashboard": "Tableau de bord",
+    "products": "Produits",
+    "orders": "Commandes",
+    "messages": "Messages",
+    "settings": "Paramètres",
+    "logout": "Déconnexion",
+    "login": "Connexion",
+    "signup": "S'inscrire",
+    "search": "Rechercher",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "add": "Ajouter",
+    "close": "Fermer",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès"
+  },
+  "navigation": {
+    "suppliers": "Fournisseurs",
+    "merchants": "Commerçants",
+    "drivers": "Livreurs",
+    "customers": "Clients",
+    "support": "Support",
+    "backoffice": "Bureau"
+  },
+  "pages": {
+    "myProducts": "Mes produits",
+    "myOrders": "Mes commandes",
+    "shop": "Boutique",
+    "catalog": "Catalogue",
+    "deliveries": "Livraisons",
+    "tickets": "Tickets",
+    "reviews": "Avis"
+  },
+  "buttons": {
+    "addProduct": "Ajouter un produit",
+    "createProduct": "Créer un produit",
+    "saveProduct": "Enregistrer le produit",
+    "deleteProduct": "Supprimer le produit",
+    "editProduct": "Modifier le produit",
+    "selectRole": "Sélectionner le rôle",
+    "supplier": "Fournisseur",
+    "merchant": "Commerçant",
+    "deliveryDriver": "Livreur",
+    "customer": "Client",
+    "supportTeam": "Équipe Support"
+  },
+  "forms": {
+    "productName": "Nom du produit",
+    "productPrice": "Prix",
+    "productStock": "Stock",
+    "productDescription": "Description",
+    "email": "Email",
+    "password": "Mot de passe"
+  },
+  "messages": {
+    "noProducts": "Aucun produit",
+    "noOrders": "Aucune commande",
+    "noMessages": "Aucun message",
+    "createFirstProduct": "Créez votre premier produit pour commencer"
+  }
+}

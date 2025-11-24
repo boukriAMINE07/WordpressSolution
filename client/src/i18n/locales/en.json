@@ -1,0 +1,67 @@
+{
+  "common": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "products": "Products",
+    "orders": "Orders",
+    "messages": "Messages",
+    "settings": "Settings",
+    "logout": "Logout",
+    "login": "Login",
+    "signup": "Sign Up",
+    "search": "Search",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "close": "Close",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success"
+  },
+  "navigation": {
+    "suppliers": "Suppliers",
+    "merchants": "Merchants",
+    "drivers": "Drivers",
+    "customers": "Customers",
+    "support": "Support",
+    "backoffice": "Backoffice"
+  },
+  "pages": {
+    "myProducts": "My Products",
+    "myOrders": "My Orders",
+    "shop": "Shop",
+    "catalog": "Catalog",
+    "deliveries": "Deliveries",
+    "tickets": "Tickets",
+    "reviews": "Reviews"
+  },
+  "buttons": {
+    "addProduct": "Add Product",
+    "createProduct": "Create Product",
+    "saveProduct": "Save Product",
+    "deleteProduct": "Delete Product",
+    "editProduct": "Edit Product",
+    "selectRole": "Select Role",
+    "supplier": "Supplier",
+    "merchant": "Merchant",
+    "deliveryDriver": "Delivery Driver",
+    "customer": "Customer",
+    "supportTeam": "Support Team"
+  },
+  "forms": {
+    "productName": "Product Name",
+    "productPrice": "Price",
+    "productStock": "Stock",
+    "productDescription": "Description",
+    "email": "Email",
+    "password": "Password"
+  },
+  "messages": {
+    "noProducts": "No products",
+    "noOrders": "No orders",
+    "noMessages": "No messages",
+    "createFirstProduct": "Create your first product to get started"
+  }
+}
