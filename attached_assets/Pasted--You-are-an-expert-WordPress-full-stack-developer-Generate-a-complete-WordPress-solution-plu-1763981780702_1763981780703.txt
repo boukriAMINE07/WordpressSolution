@@ -1,0 +1,266 @@
+
+
+**You are an expert WordPress full-stack developer.
+Generate a complete WordPress solution (plugins + theme + custom post types + database architecture + APIs) based on the following specifications.
+Do NOT use Spring Boot, Angular, or microservices—convert all requirements into a full WordPress architecture.
+Use: PHP 8+, WordPress 6+, WooCommerce, custom plugins, REST API, custom roles, and custom dashboards.**
+
+---
+
+# 🎯 **Project Summary**
+
+Create a full WordPress e-commerce platform that connects 5 actors:
+
+1. **Fournisseurs**
+2. **Commerçants**
+3. **Livreurs**
+4. **Clients**
+5. **Chargé clientèle**
+
+Each actor must have custom permissions, dashboards, workflows and screens inside WordPress.
+
+---
+
+# 🧩 **Functional Requirements to Implement**
+
+## 1. **User Management**
+
+Create custom user roles:
+
+* fournisseur
+* commerçant
+* livreur
+* client
+* charge_clientele
+* admin
+
+Features:
+
+* secure registration + login
+* ability for each actor to manage/update their profile
+* role-based permissions using `capabilities`
+
+---
+
+## 2. **Products & Stock Management (WooCommerce + custom extensions)**
+
+Fournisseurs:
+
+* add/update/delete products
+* manage stock
+* provide categories
+* track suppliers’ inventory
+
+Commerçants:
+
+* select supplier products
+* publish products in their own storefront
+* WooCommerce vendor system (like Dokan-style architecture but custom-built plugin)
+
+Platform must support:
+
+* product filtering
+* search
+* multi-vendor logic
+* stock auto-update after each order
+
+---
+
+## 3. **Orders Management**
+
+Two order flows must exist:
+
+### **A. Commerçant → Fournisseur**
+
+(commercial orders)
+
+### **B. Client → Commerçant**
+
+(e-commerce orders)
+
+Features:
+
+* order creation/modification/cancellation (before shipment)
+* invoices generation
+* payment system (Stripe, PayPal)
+* real-time order status tracking:
+
+  * en préparation
+  * en cours de livraison
+  * livré
+
+---
+
+## 4. **Deliveries**
+
+Livreurs have:
+
+* dashboard with assigned deliveries
+* Google Maps API or OpenStreetMap integration
+* route optimization
+* status update buttons:
+
+  * pris en charge
+  * en route
+  * livré
+* ability to upload photo + client digital signature
+
+Commerçants & clients receive notifications for each status update.
+
+---
+
+## 5. **Communication & Support**
+
+Implement a messaging system:
+
+* fournisseur ↔ commerçant
+* commerçant ↔ livreur
+* client ↔ commerçant
+* chargé clientèle ↔ everyone
+
+Features:
+
+* internal chat (custom post type + AJAX)
+* notifications by email & optionally SMS
+
+Chargé clientèle:
+
+* dashboard showing all open complaints
+* manage disputes
+* respond to questions
+
+---
+
+## 6. **Reviews & Ratings**
+
+Clients can rate:
+
+* products
+* commerçants
+* livreurs
+
+---
+
+## 7. **Payments**
+
+* WooCommerce Payment Gateway (Stripe/PayPal)
+* refunds
+* payment history per actor
+
+---
+
+## 8. **Dashboard & Reporting**
+
+Each actor has their own dashboard:
+
+Fournisseur:
+
+* sales
+* inventory
+* orders from merchants
+
+Commerçant:
+
+* orders from clients
+* revenue
+* delivery performance
+
+Livreur:
+
+* assigned deliveries
+* KM traveled
+* satisfaction rate
+
+Client:
+
+* order history
+* delivery tracking
+
+Chargé clientèle:
+
+* complaints
+* open conversations
+* SLA metrics
+
+Admin:
+
+* full overview
+* platform statistics
+
+---
+
+# 🛠️ **Non-Functional Requirements**
+
+## Performance
+
+* caching (Redis or WP Super Cache)
+* optimized queries
+* < 2 sec page load
+
+## Security
+
+* OAuth2 or JWT for mobile API usage
+* role-based access control
+* secure payments
+
+## Accessibility
+
+* responsive theme
+* WCAG 2.1 compliance
+
+## Availability
+
+* cloud deployment (you choose provider)
+* automated backups
+* monitoring plugin
+
+## Maintainability
+
+* custom plugin structure using OOP PHP
+* REST API documentation with OpenAPI/Swagger (WordPress integration)
+
+---
+
+# 📦 **Deliverables Required from Replit**
+
+Generate:
+
+## 1. **A custom WordPress plugin** with:
+
+* role definitions
+* custom tables (SQL schemas)
+* CPTs
+* REST API endpoints
+* messaging system
+* delivery tracking system
+* dashboards
+
+## 2. **A custom WordPress theme**
+
+* tailored dashboards for each role
+* modern UI/UX
+* responsive
+
+## 3. **WooCommerce customization**
+
+* multi-vendor extension
+* supplier → merchant workflow
+* delivery workflow
+* invoice templates
+
+
+# 🧠 **Important:**
+
+Give me:
+
+* the full folder structure
+* all code files
+* SQL tables
+* API endpoints
+* theme files
+* plugin files
+* installation instructions
+* proposed deployment architecture
+
+---
+
