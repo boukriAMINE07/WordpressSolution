@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +13,7 @@ import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 
 export default function MyProducts() {
+  const { t } = useTranslation();
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
@@ -36,15 +38,15 @@ export default function MyProducts() {
       });
     },
     onSuccess: () => {
-      toast({ title: "Success", description: "Product created successfully" });
+      toast({ title: t("common.success"), description: t("messages.productCreatedSuccessfully") });
       setFormData({ name: "", price: "", stock: "", description: "" });
       setIsDialogOpen(false);
       queryClient.invalidateQueries({ queryKey: ['/api/products'] });
     },
     onError: (error: any) => {
       toast({ 
-        title: "Error", 
-        description: error?.message || "Failed to create product",
+        title: t("common.error"), 
+        description: error?.message || t("messages.failedToCreateProduct"),
         variant: "destructive"
       });
     }
@@ -52,7 +54,7 @@ export default function MyProducts() {
 
   const handleCreateProduct = () => {
     if (!formData.name || !formData.price || !formData.stock) {
-      toast({ title: "Error", description: "Please fill in all required fields", variant: "destructive" });
+      toast({ title: t("common.error"), description: t("forms.fillAllFields"), variant: "destructive" });
       return;
     }
     createProductMutation.mutate(formData);
@@ -63,32 +65,32 @@ export default function MyProducts() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-semibold" data-testid="heading-my-products">
-            My Products
+            {t("pages.myProducts")}
           </h1>
           <p className="text-muted-foreground mt-1">
-            Manage your product inventory and pricing
+            {t("messages.manageProductInventory")}
           </p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
             <Button data-testid="button-add-product">
               <Plus className="w-4 h-4 mr-2" />
-              Add Product
+              {t("buttons.addProduct")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle>Add New Product</DialogTitle>
+              <DialogTitle>{t("products.addNewProduct")}</DialogTitle>
               <DialogDescription>
-                Create a new product in your store
+                {t("products.createNewProductInStore")}
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="name">Product Name *</Label>
+                <Label htmlFor="name">{t("forms.productName")} *</Label>
                 <Input 
                   id="name" 
-                  placeholder="Enter product name" 
+                  placeholder={t("forms.enterProductName")} 
                   value={formData.name}
                   onChange={(e) => setFormData({...formData, name: e.target.value})}
                   data-testid="input-product-name" 
@@ -96,22 +98,22 @@ export default function MyProducts() {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="price">Price ($) *</Label>
+                  <Label htmlFor="price">{t("forms.productPrice")} ($) *</Label>
                   <Input 
                     id="price" 
                     type="number" 
-                    placeholder="0.00" 
+                    placeholder={t("forms.enterProductPrice")} 
                     value={formData.price}
                     onChange={(e) => setFormData({...formData, price: e.target.value})}
                     data-testid="input-product-price" 
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="stock">Stock *</Label>
+                  <Label htmlFor="stock">{t("forms.productStock")} *</Label>
                   <Input 
                     id="stock" 
                     type="number" 
-                    placeholder="0" 
+                    placeholder={t("forms.enterProductStock")} 
                     value={formData.stock}
                     onChange={(e) => setFormData({...formData, stock: e.target.value})}
                     data-testid="input-product-stock" 
@@ -119,10 +121,10 @@ export default function MyProducts() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label htmlFor="description">Description</Label>
+                <Label htmlFor="description">{t("forms.productDescription")}</Label>
                 <Textarea 
                   id="description" 
-                  placeholder="Product description" 
+                  placeholder={t("forms.enterProductDescription")} 
                   value={formData.description}
                   onChange={(e) => setFormData({...formData, description: e.target.value})}
                   data-testid="textarea-product-description" 
@@ -131,7 +133,7 @@ export default function MyProducts() {
             </div>
             <DialogFooter>
               <Button variant="outline" onClick={() => setIsDialogOpen(false)} disabled={createProductMutation.isPending}>
-                Cancel
+                {t("common.cancel")}
               </Button>
               <Button 
                 onClick={handleCreateProduct} 
@@ -139,7 +141,7 @@ export default function MyProducts() {
                 data-testid="button-save-product"
               >
                 {createProductMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                Create Product
+                {t("buttons.createProduct")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -149,7 +151,7 @@ export default function MyProducts() {
       <div className="flex items-center gap-2">
         <Search className="w-4 h-4 text-muted-foreground" />
         <Input
-          placeholder="Search products..."
+          placeholder={t("buttons.browseProducts")}
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           className="max-w-sm"
@@ -164,8 +166,8 @@ export default function MyProducts() {
       ) : products.length === 0 ? (
         <div className="text-center py-12">
           <Package className="w-12 h-12 mx-auto mb-4 text-muted-foreground opacity-50" />
-          <p className="text-lg text-muted-foreground">No products yet</p>
-          <p className="text-sm text-muted-foreground">Create your first product to get started</p>
+          <p className="text-lg text-muted-foreground">{t("products.noProducts")}</p>
+          <p className="text-sm text-muted-foreground">{t("messages.createFirstProduct")}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -178,7 +180,7 @@ export default function MyProducts() {
                     <CardDescription>{product.description || "No description"}</CardDescription>
                   </div>
                   <Badge variant={product.isActive ? "default" : "secondary"}>
-                    {product.isActive ? "Active" : "Inactive"}
+                    {product.isActive ? t("common.active") : t("common.inactive")}
                   </Badge>
                 </div>
               </CardHeader>
@@ -190,18 +192,18 @@ export default function MyProducts() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Package className="w-4 h-4 text-blue-600" />
-                    <span className="font-semibold">{product.stock} in stock</span>
+                    <span className="font-semibold">{product.stock} {t("common.stock")}</span>
                   </div>
                 </div>
               </CardContent>
               <CardFooter className="gap-2 flex justify-end">
                 <Button variant="outline" size="sm" data-testid={`button-edit-${product.id}`}>
                   <Edit className="w-4 h-4 mr-1" />
-                  Edit
+                  {t("common.edit")}
                 </Button>
                 <Button variant="outline" size="sm" className="text-red-600" data-testid={`button-delete-${product.id}`}>
                   <Trash2 className="w-4 h-4 mr-1" />
-                  Delete
+                  {t("common.delete")}
                 </Button>
               </CardFooter>
             </Card>

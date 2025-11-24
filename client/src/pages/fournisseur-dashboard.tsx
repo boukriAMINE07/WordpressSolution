@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { StatCard } from "@/components/stat-card";
@@ -11,21 +12,22 @@ import { Link } from "wouter";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function FournisseurDashboard() {
+  const { t } = useTranslation();
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
       toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
+        title: t("common.unauthorized"),
+        description: t("common.loggedOut"),
         variant: "destructive",
       });
       setTimeout(() => {
         // No login required;
       }, 500);
     }
-  }, [isAuthenticated, authLoading, toast]);
+  }, [isAuthenticated, authLoading, toast, t]);
 
   if (authLoading) {
     return (
@@ -47,41 +49,41 @@ export default function FournisseurDashboard() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-semibold" data-testid="heading-dashboard">
-            Supplier Dashboard
+            {t("dashboard.supplierDashboard")}
           </h1>
           <p className="text-muted-foreground mt-1">
-            Welcome back, {user.firstName || user.email}
+            {t("common.home")}, {user.firstName || user.email}
           </p>
         </div>
         <Button asChild data-testid="button-add-product">
           <Link href="/products/new">
             <Plus className="w-4 h-4 mr-2" />
-            Add Product
+            {t("buttons.addProduct")}
           </Link>
         </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard
-          title="Total Products"
+          title={t("dashboard.totalProducts")}
           value="0"
           icon={Package}
           testId="stat-total-products"
         />
         <StatCard
-          title="Active Merchants"
+          title={t("dashboard.activeMerchants")}
           value="0"
           icon={Users}
           testId="stat-active-merchants"
         />
         <StatCard
-          title="Total Revenue"
+          title={t("dashboard.totalRevenue")}
           value="$0.00"
           icon={DollarSign}
           testId="stat-total-revenue"
         />
         <StatCard
-          title="Pending Orders"
+          title={t("dashboard.pendingOrders")}
           value="0"
           icon={AlertCircle}
           testId="stat-pending-orders"
@@ -91,14 +93,14 @@ export default function FournisseurDashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
           <CardHeader>
-            <CardTitle>Recent Orders</CardTitle>
-            <CardDescription>Latest orders from merchants</CardDescription>
+            <CardTitle>{t("dashboard.recentOrders")}</CardTitle>
+            <CardDescription>{t("dashboard.latestOrdersFromMerchants")}</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="text-center py-8 text-muted-foreground">
               <Package className="w-12 h-12 mx-auto mb-3 opacity-50" />
-              <p>No orders yet</p>
-              <p className="text-sm">Orders from merchants will appear here</p>
+              <p>{t("dashboard.noOrdersYet")}</p>
+              <p className="text-sm">{t("dashboard.ordersFromMerchants")}</p>
             </div>
           </CardContent>
         </Card>

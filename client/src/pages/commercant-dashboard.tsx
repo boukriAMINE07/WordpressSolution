@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { StatCard } from "@/components/stat-card";
@@ -10,21 +11,22 @@ import { Link } from "wouter";
 import { Skeleton } from "@/components/ui/skeleton";
 
 export default function CommercantDashboard() {
+  const { t } = useTranslation();
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
       toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
+        title: t("common.unauthorized"),
+        description: t("common.loggedOut"),
         variant: "destructive",
       });
       setTimeout(() => {
         // No login required;
       }, 500);
     }
-  }, [isAuthenticated, authLoading, toast]);
+  }, [isAuthenticated, authLoading, toast, t]);
 
   if (authLoading) {
     return (
@@ -46,41 +48,41 @@ export default function CommercantDashboard() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-semibold" data-testid="heading-dashboard">
-            Merchant Dashboard
+            {t("dashboard.merchantDashboard")}
           </h1>
           <p className="text-muted-foreground mt-1">
-            Welcome back, {user.businessName || user.firstName || user.email}
+            {t("common.home")}, {user.businessName || user.firstName || user.email}
           </p>
         </div>
         <Button asChild data-testid="button-browse-catalog">
           <Link href="/catalog">
             <Plus className="w-4 h-4 mr-2" />
-            Browse Catalog
+            {t("buttons.browseCatalog")}
           </Link>
         </Button>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
         <StatCard
-          title="Total Sales"
+          title={t("dashboard.totalSales")}
           value="$0.00"
           icon={DollarSign}
           testId="stat-total-sales"
         />
         <StatCard
-          title="Active Orders"
+          title={t("dashboard.activeOrders")}
           value="0"
           icon={ShoppingCart}
           testId="stat-active-orders"
         />
         <StatCard
-          title="Delivery Performance"
+          title={t("dashboard.deliveryPerformance")}
           value="0%"
           icon={Truck}
           testId="stat-delivery-performance"
         />
         <StatCard
-          title="Customer Rating"
+          title={t("dashboard.customerRating")}
           value="0.0"
           icon={Star}
           testId="stat-customer-rating"
@@ -89,37 +91,37 @@ export default function CommercantDashboard() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Orders</CardTitle>
-          <CardDescription>Manage customer orders</CardDescription>
+          <CardTitle>{t("orders.myOrders")}</CardTitle>
+          <CardDescription>{t("messages.noOrdersYet")}</CardDescription>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="all">
             <TabsList>
-              <TabsTrigger value="all" data-testid="tab-all-orders">All</TabsTrigger>
-              <TabsTrigger value="pending" data-testid="tab-pending-orders">Pending</TabsTrigger>
-              <TabsTrigger value="progress" data-testid="tab-in-progress-orders">In Progress</TabsTrigger>
-              <TabsTrigger value="delivered" data-testid="tab-delivered-orders">Delivered</TabsTrigger>
+              <TabsTrigger value="all" data-testid="tab-all-orders">{t("orders.all")}</TabsTrigger>
+              <TabsTrigger value="pending" data-testid="tab-pending-orders">{t("common.pending")}</TabsTrigger>
+              <TabsTrigger value="progress" data-testid="tab-in-progress-orders">{t("orders.inPreparation")}</TabsTrigger>
+              <TabsTrigger value="delivered" data-testid="tab-delivered-orders">{t("orders.delivered")}</TabsTrigger>
             </TabsList>
             <TabsContent value="all" className="pt-4">
               <div className="text-center py-8 text-muted-foreground">
                 <ShoppingCart className="w-12 h-12 mx-auto mb-3 opacity-50" />
-                <p>No orders yet</p>
-                <p className="text-sm">Customer orders will appear here</p>
+                <p>{t("messages.noOrdersYet")}</p>
+                <p className="text-sm">{t("orders.ordersWillAppear")}</p>
               </div>
             </TabsContent>
             <TabsContent value="pending" className="pt-4">
               <div className="text-center py-8 text-muted-foreground">
-                <p>No pending orders</p>
+                <p>{t("orders.noOrdersInPreparation")}</p>
               </div>
             </TabsContent>
             <TabsContent value="progress" className="pt-4">
               <div className="text-center py-8 text-muted-foreground">
-                <p>No orders in progress</p>
+                <p>{t("orders.noOrdersInPreparation")}</p>
               </div>
             </TabsContent>
             <TabsContent value="delivered" className="pt-4">
               <div className="text-center py-8 text-muted-foreground">
-                <p>No delivered orders</p>
+                <p>{t("orders.noDeliveredOrders")}</p>
               </div>
             </TabsContent>
           </Tabs>

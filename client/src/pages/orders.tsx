@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -13,23 +14,27 @@ const statusColors: Record<string, string> = {
   annule: "bg-red-500",
 };
 
-const statusLabels: Record<string, string> = {
-  en_preparation: "In Preparation",
-  en_cours_de_livraison: "In Delivery",
-  livre: "Delivered",
-  annule: "Cancelled",
+const getStatusLabel = (t: any, status: string): string => {
+  const statusMap: Record<string, string> = {
+    en_preparation: t("orders.inPreparation"),
+    en_cours_de_livraison: t("orders.inDelivery"),
+    livre: t("orders.delivered"),
+    annule: "Cancelled",
+  };
+  return statusMap[status] || status;
 };
 
 export default function Orders() {
+  const { t } = useTranslation();
 
   return (
     <div className="p-6 space-y-6">
       <div>
         <h1 className="text-3xl font-semibold" data-testid="heading-orders">
-          My Orders
+          {t("orders.myOrders")}
         </h1>
         <p className="text-muted-foreground mt-1">
-          Track and manage all orders
+          {t("orders.trackAndManage")}
         </p>
       </div>
 
@@ -37,7 +42,7 @@ export default function Orders() {
         <div className="relative flex-1 max-w-md">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Search orders..."
+            placeholder={t("orders.searchOrders")}
             className="pl-10"
             data-testid="input-search-orders"
           />
@@ -46,37 +51,37 @@ export default function Orders() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Order List</CardTitle>
-          <CardDescription>View and manage order details</CardDescription>
+          <CardTitle>{t("orders.orderList")}</CardTitle>
+          <CardDescription>{t("orders.viewAndManageDetails")}</CardDescription>
         </CardHeader>
         <CardContent>
           <Tabs defaultValue="all">
             <TabsList>
-              <TabsTrigger value="all" data-testid="tab-all">All</TabsTrigger>
-              <TabsTrigger value="preparation" data-testid="tab-preparation">In Preparation</TabsTrigger>
-              <TabsTrigger value="delivery" data-testid="tab-delivery">In Delivery</TabsTrigger>
-              <TabsTrigger value="delivered" data-testid="tab-delivered">Delivered</TabsTrigger>
+              <TabsTrigger value="all" data-testid="tab-all">{t("orders.all")}</TabsTrigger>
+              <TabsTrigger value="preparation" data-testid="tab-preparation">{t("orders.inPreparation")}</TabsTrigger>
+              <TabsTrigger value="delivery" data-testid="tab-delivery">{t("orders.inDelivery")}</TabsTrigger>
+              <TabsTrigger value="delivered" data-testid="tab-delivered">{t("orders.delivered")}</TabsTrigger>
             </TabsList>
             <TabsContent value="all" className="pt-4">
               <div className="text-center py-12 text-muted-foreground">
                 <FileText className="w-16 h-16 mx-auto mb-4 opacity-50" />
-                <p className="text-lg">No orders yet</p>
-                <p className="text-sm">Orders will appear here once created</p>
+                <p className="text-lg">{t("messages.noOrdersYet")}</p>
+                <p className="text-sm">{t("orders.ordersWillAppear")}</p>
               </div>
             </TabsContent>
             <TabsContent value="preparation" className="pt-4">
               <div className="text-center py-12 text-muted-foreground">
-                <p>No orders in preparation</p>
+                <p>{t("orders.noOrdersInPreparation")}</p>
               </div>
             </TabsContent>
             <TabsContent value="delivery" className="pt-4">
               <div className="text-center py-12 text-muted-foreground">
-                <p>No orders in delivery</p>
+                <p>{t("orders.noOrdersInDelivery")}</p>
               </div>
             </TabsContent>
             <TabsContent value="delivered" className="pt-4">
               <div className="text-center py-12 text-muted-foreground">
-                <p>No delivered orders</p>
+                <p>{t("orders.noDeliveredOrders")}</p>
               </div>
             </TabsContent>
           </Tabs>
