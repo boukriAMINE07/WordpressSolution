@@ -13,6 +13,8 @@ import MerchantShop from "@/pages/merchant-shop";
 import MerchantsPage from "@/pages/merchants";
 import DriversPage from "@/pages/drivers";
 import ReviewsRatingsPage from "@/pages/reviews-ratings";
+import Backoffice from "@/pages/backoffice";
+import BackofficeActor from "@/pages/backoffice-actor";
 import FournisseurDashboard from "@/pages/fournisseur-dashboard";
 import CommercantDashboard from "@/pages/commercant-dashboard";
 import LivreurDashboard from "@/pages/livreur-dashboard";
@@ -27,7 +29,7 @@ import Shop from "@/pages/shop";
 import Catalog from "@/pages/catalog";
 import Tickets from "@/pages/tickets";
 import Settings from "@/pages/settings";
-import { Bell, User, ChevronDown } from "lucide-react";
+import { Bell, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -42,7 +44,7 @@ import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 
 function AppContent() {
-  const { user, isAuthenticated, isLoading } = useAuth();
+  const { user, isLoading } = useAuth();
   const [selectedRole, setSelectedRole] = useState(user?.role || 'client');
   
   if (isLoading) {
@@ -191,6 +193,7 @@ function AppContent() {
               <Route path="/merchants" component={MerchantsPage} />
               <Route path="/drivers" component={DriversPage} />
               <Route path="/reviews-ratings" component={ReviewsRatingsPage} />
+              <Route path="/backoffice/:actor" component={BackofficeActor} />
               <Route component={NotFound} />
             </Switch>
           </main>
@@ -204,7 +207,11 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <AppContent />
+        <Switch>
+          <Route path="/backoffice" component={Backoffice} />
+          <Route path="/backoffice/:actor" component={BackofficeActor} />
+          <Route component={AppContent} />
+        </Switch>
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
