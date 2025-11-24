@@ -103,12 +103,12 @@ export default function Landing() {
             <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center">
               <Package className="w-6 h-6 text-primary-foreground" />
             </div>
-            <h1 className="text-2xl font-semibold">MarketHub</h1>
+            <h1 className="text-2xl font-semibold">{t('landing.title')}</h1>
           </div>
           <div className="flex items-center gap-4">
             <LanguageSwitcher />
             <Button asChild data-testid="button-login">
-              <a href="/">Dashboard</a>
+              <a href="/">{t('landing.dashboard')}</a>
             </Button>
           </div>
         </div>
@@ -307,14 +307,14 @@ export default function Landing() {
                 </CardHeader>
                 <div className="px-6 pb-4 space-y-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-muted-foreground">{merchant.products} products</span>
+                    <span className="text-muted-foreground">{merchant.products} {t('landing.productsText')}</span>
                     <Badge variant="outline" className="flex items-center gap-1">
                       <TrendingUp className="w-3 h-3" />
-                      Popular
+                      {t('landing.popular')}
                     </Badge>
                   </div>
                   <Button className="w-full" size="sm" asChild>
-                    <a href={`/merchant/${merchant.id}`} data-testid={`button-visit-shop-${merchant.id}`}>Visit Shop</a>
+                    <a href={`/merchant/${merchant.id}`} data-testid={`button-visit-shop-${merchant.id}`}>{t('landing.visitShop')}</a>
                   </Button>
                 </div>
               </Card>
@@ -323,7 +323,7 @@ export default function Landing() {
         </div>
 
         {/* Mobile hint */}
-        <p className="text-xs text-muted-foreground text-center mt-4 md:hidden">Swipe to see more merchants</p>
+        <p className="text-xs text-muted-foreground text-center mt-4 md:hidden">{t('landing.swipeToSeeMore')}</p>
       </section>
 
       {/* Features Grid - Now with clickable links */}
@@ -381,13 +381,13 @@ export default function Landing() {
       {/* Benefits Section */}
       <section className="bg-card border-y py-20">
         <div className="max-w-7xl mx-auto px-6">
-          <h3 className="text-4xl font-semibold text-center mb-16">Why Choose MarketHub?</h3>
+          <h3 className="text-4xl font-semibold text-center mb-16">{t('landing.whyChooseMarketHub')}</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
             <div className="space-y-6">
               {[
-                { title: "Real-Time Tracking", desc: "Monitor orders and deliveries from start to finish" },
-                { title: "Dual Order Workflows", desc: "Support both B2B and B2C order processing" },
-                { title: "Built-in Payments", desc: "PayPal integration for secure transactions" }
+                { title: t('landing.realTimeTracking'), desc: t('landing.monitorOrdersDeliveries') },
+                { title: t('landing.dualOrderWorkflows'), desc: t('landing.supportBtoBandBtoCProcessing') },
+                { title: t('landing.builtInPayments'), desc: t('landing.paypalIntegration') }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4">
                   <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
@@ -400,9 +400,9 @@ export default function Landing() {
             </div>
             <div className="space-y-6">
               {[
-                { title: "Internal Messaging", desc: "Communicate seamlessly with all participants" },
-                { title: "Customer Support", desc: "Dedicated ticket system for issue resolution" },
-                { title: "Analytics & Insights", desc: "Data-driven decisions with real-time dashboards" }
+                { title: t('landing.internalMessaging'), desc: t('landing.communicateSeamlessly') },
+                { title: t('landing.customerSupport'), desc: t('landing.dedicatedTicketSystem') },
+                { title: t('landing.analyticsInsights'), desc: t('landing.dataAndDecisions') }
               ].map((item, i) => (
                 <div key={i} className="flex gap-4">
                   <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
@@ -419,16 +419,16 @@ export default function Landing() {
 
       {/* CTA Section */}
       <section className="max-w-3xl mx-auto px-6 py-20 text-center">
-        <h3 className="text-4xl font-semibold mb-6">Ready to Transform Your Business?</h3>
+        <h3 className="text-4xl font-semibold mb-6">{t('landing.readyToTransform')}</h3>
         <p className="text-lg text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Join thousands of suppliers, merchants, and delivery drivers already using MarketHub to streamline their operations.
+          {t('landing.joinThousands')}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button size="lg" asChild data-testid="button-cta-login" className="gap-2">
-            <a href="/">Start Your Journey <ArrowRight className="w-4 h-4" /></a>
+            <a href="/">{t('landing.startYourJourney')} <ArrowRight className="w-4 h-4" /></a>
           </Button>
           <Button size="lg" variant="outline" asChild>
-            <a href="#products">Explore Products</a>
+            <a href="#products">{t('landing.exploreProducts')}</a>
           </Button>
         </div>
       </section>
@@ -438,33 +438,33 @@ export default function Landing() {
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h4 className="font-semibold mb-4">MarketHub</h4>
-              <p className="text-sm text-muted-foreground">Your complete e-commerce ecosystem</p>
+              <h4 className="font-semibold mb-4">{t('landing.title')}</h4>
+              <p className="text-sm text-muted-foreground">{t('landing.completeEcommerceEcosystem')}</p>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-sm">Product</h4>
+              <h4 className="font-semibold mb-4 text-sm">{t('landing.product')}</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#features" className="hover:text-foreground transition">Features</a></li>
-                <li><a href="#products" className="hover:text-foreground transition">Products</a></li>
+                <li><a href="#features" className="hover:text-foreground transition">{t('landing.features')}</a></li>
+                <li><a href="#products" className="hover:text-foreground transition">{t('common.products')}</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-sm">Company</h4>
+              <h4 className="font-semibold mb-4 text-sm">{t('landing.company')}</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground transition">About</a></li>
-                <li><a href="#" className="hover:text-foreground transition">Blog</a></li>
+                <li><a href="#" className="hover:text-foreground transition">{t('landing.about')}</a></li>
+                <li><a href="#" className="hover:text-foreground transition">{t('landing.blog')}</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4 text-sm">Legal</h4>
+              <h4 className="font-semibold mb-4 text-sm">{t('landing.legal')}</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground transition">Privacy</a></li>
-                <li><a href="#" className="hover:text-foreground transition">Terms</a></li>
+                <li><a href="#" className="hover:text-foreground transition">{t('landing.privacy')}</a></li>
+                <li><a href="#" className="hover:text-foreground transition">{t('landing.terms')}</a></li>
               </ul>
             </div>
           </div>
           <div className="border-t pt-8 text-center text-sm text-muted-foreground">
-            <p>© 2024 MarketHub. All rights reserved.</p>
+            <p>{t('landing.allRightsReserved')}</p>
           </div>
         </div>
       </footer>
