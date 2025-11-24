@@ -34,12 +34,42 @@ const MERCHANTS = [
 ];
 
 const FEATURES = [
-  { icon: Package, title: "Suppliers", desc: "Manage your product catalog, track inventory, and fulfill orders from multiple merchants efficiently." },
-  { icon: ShoppingCart, title: "Merchants", desc: "Curate products from suppliers, run your storefront, and manage customer orders with ease." },
-  { icon: Truck, title: "Delivery Drivers", desc: "View assigned deliveries, optimize routes, update status in real-time, and capture proof of delivery." },
-  { icon: Users, title: "Customers", desc: "Browse products, place orders, track deliveries in real-time, and rate your experience." },
-  { icon: MessageSquare, title: "Support Team", desc: "Manage tickets, resolve disputes, and provide excellent support across all user interactions." },
-  { icon: Star, title: "Reviews & Ratings", desc: "Build trust with comprehensive reviews for products, merchants, and delivery experiences." },
+  { 
+    icon: Package, 
+    title: "Suppliers", 
+    desc: "Manage your product catalog, track inventory, and fulfill orders from multiple merchants efficiently.",
+    points: ["Product catalog management", "Real-time inventory tracking", "Multi-merchant fulfillment"]
+  },
+  { 
+    icon: ShoppingCart, 
+    title: "Merchants", 
+    desc: "Curate products from suppliers, run your storefront, and manage customer orders with ease.",
+    points: ["Storefront management", "Supplier product curation", "Order processing"]
+  },
+  { 
+    icon: Truck, 
+    title: "Delivery Drivers", 
+    desc: "View assigned deliveries, optimize routes, update status in real-time, and capture proof of delivery.",
+    points: ["Delivery tracking", "Route optimization", "Proof of delivery"]
+  },
+  { 
+    icon: Users, 
+    title: "Customers", 
+    desc: "Browse products, place orders, track deliveries in real-time, and rate your experience.",
+    points: ["Product discovery", "Order tracking", "Ratings & reviews"]
+  },
+  { 
+    icon: MessageSquare, 
+    title: "Support Team", 
+    desc: "Manage tickets, resolve disputes, and provide excellent support across all user interactions.",
+    points: ["Ticket management", "Dispute resolution", "Multi-channel support"]
+  },
+  { 
+    icon: Star, 
+    title: "Reviews & Ratings", 
+    desc: "Build trust with comprehensive reviews for products, merchants, and delivery experiences.",
+    points: ["Product reviews", "Merchant ratings", "Delivery feedback"]
+  },
 ];
 
 export default function Landing() {
@@ -78,36 +108,40 @@ export default function Landing() {
         </div>
       </header>
 
-      {/* Hero Section with Background */}
-      <section className="relative overflow-hidden py-20 md:py-32">
-        <div className="absolute inset-0 -z-10">
-          <img 
-            src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=600&fit=crop"
-            alt="Background"
-            className="w-full h-full object-cover opacity-10"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40" />
-        </div>
-
+      {/* Hero Section with Image */}
+      <section className="relative overflow-hidden py-12 md:py-20">
         <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-              <CheckCircle2 className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium">Trusted by 1000+ businesses</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            {/* Left: Content */}
+            <div>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
+                <CheckCircle2 className="w-4 h-4 text-primary" />
+                <span className="text-sm font-medium">Trusted by 1000+ businesses</span>
+              </div>
+              <h2 className="text-5xl md:text-6xl font-semibold text-foreground mb-6 leading-tight">
+                Your Complete E-Commerce Ecosystem
+              </h2>
+              <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
+                Connect suppliers, merchants, delivery drivers, and customers in one seamless platform. Manage inventory, process orders, track deliveries, and grow your business with real-time insights.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button size="lg" asChild data-testid="button-get-started" className="gap-2">
+                  <a href="/api/login">Get Started <ArrowRight className="w-4 h-4" /></a>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <a href="#products">Browse Products</a>
+                </Button>
+              </div>
             </div>
-            <h2 className="text-5xl md:text-6xl font-semibold text-foreground mb-6 leading-tight">
-              Your Complete<br />E-Commerce Ecosystem
-            </h2>
-            <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-              Connect suppliers, merchants, delivery drivers, and customers in one seamless platform. Manage inventory, process orders, track deliveries, and grow your business with real-time insights.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button size="lg" asChild data-testid="button-get-started" className="gap-2">
-                <a href="/api/login">Get Started <ArrowRight className="w-4 h-4" /></a>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#products">Browse Products</a>
-              </Button>
+
+            {/* Right: Image */}
+            <div className="relative hidden md:block">
+              <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-primary/10 rounded-2xl blur-2xl" />
+              <img 
+                src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=600&fit=crop"
+                alt="E-commerce platform"
+                className="relative w-full h-auto rounded-2xl shadow-2xl object-cover"
+              />
             </div>
           </div>
         </div>
@@ -304,14 +338,26 @@ export default function Landing() {
               data-testid={`feature-card-${i}`}
             >
               <a href="/api/login">
-                <Card className="w-full hover-elevate transition-all cursor-pointer">
-                  <CardHeader>
+                <Card className="w-full hover-elevate transition-all cursor-pointer h-full">
+                  <CardHeader className="pb-0">
                     <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                       <feature.icon className="w-7 h-7 text-primary" />
                     </div>
-                    <CardTitle className="text-xl text-left">{feature.title}</CardTitle>
-                    <CardDescription className="text-base leading-relaxed text-left">{feature.desc}</CardDescription>
+                    <CardTitle className="text-xl text-left mb-2">{feature.title}</CardTitle>
                   </CardHeader>
+                  <div className="px-6 pb-6 space-y-4">
+                    <p className="text-sm text-muted-foreground leading-relaxed">{feature.desc}</p>
+                    <div className="space-y-2">
+                      {feature.points.map((point, idx) => (
+                        <div key={idx} className="flex items-start gap-2">
+                          <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 flex-shrink-0">
+                            <div className="w-2 h-2 rounded-full bg-primary" />
+                          </div>
+                          <span className="text-sm text-foreground/80">{point}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </Card>
               </a>
             </Button>
