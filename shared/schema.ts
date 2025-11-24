@@ -94,18 +94,18 @@ export const products = pgTable("products", {
 });
 
 export const insertProductSchema = createInsertSchema(products, {
-  sku: z.string().max(100).optional(),
+  sku: z.string().max(100).nullable().optional(),
   name: z.string().min(1).max(255),
-  brand: z.string().max(255).optional(),
-  description: z.string().optional(),
-  specifications: z.string().optional(),
+  brand: z.string().max(255).nullable().optional(),
+  description: z.string().nullable().optional(),
+  specifications: z.string().nullable().optional(),
   price: z.union([z.string().regex(/^\d+(\.\d{1,2})?$/), z.number()]).transform(val => typeof val === 'string' ? val : val.toString()),
   stock: z.union([z.number().int().min(0), z.string().transform(v => parseInt(v))]).transform(val => typeof val === 'string' ? parseInt(val) : val),
-  imageUrl: z.string().url().optional(),
-  images: z.string().array().optional(),
-  weight: z.string().max(50).optional(),
-  dimensions: z.string().max(100).optional(),
-  warranty: z.string().max(100).optional(),
+  imageUrl: z.string().url().nullable().optional(),
+  images: z.string().array().nullable().optional(),
+  weight: z.string().max(50).nullable().optional(),
+  dimensions: z.string().max(100).nullable().optional(),
+  warranty: z.string().max(100).nullable().optional(),
 }).omit({ id: true, rating: true, reviewCount: true, createdAt: true, updatedAt: true });
 
 export type InsertProduct = z.infer<typeof insertProductSchema>;
