@@ -7,7 +7,6 @@ import NotFound from "@/pages/not-found";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { useAuth } from "@/hooks/useAuth";
-import { useLanguage } from "@/context/LanguageContext";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import Landing from "@/pages/landing";
 import ProductDetail from "@/pages/product-detail";
