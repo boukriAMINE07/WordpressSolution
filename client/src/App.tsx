@@ -10,6 +10,9 @@ import NotFound from "@/pages/not-found";
 import Landing from "@/pages/landing";
 import ProductDetail from "@/pages/product-detail";
 import MerchantShop from "@/pages/merchant-shop";
+import MerchantsPage from "@/pages/merchants";
+import DriversPage from "@/pages/drivers";
+import ReviewsRatingsPage from "@/pages/reviews-ratings";
 import FournisseurDashboard from "@/pages/fournisseur-dashboard";
 import CommercantDashboard from "@/pages/commercant-dashboard";
 import LivreurDashboard from "@/pages/livreur-dashboard";
@@ -52,6 +55,9 @@ function AppContent() {
         <Route path="/" component={Landing} />
         <Route path="/product/:id" component={ProductDetail} />
         <Route path="/merchant/:id" component={MerchantShop} />
+        <Route path="/merchants" component={MerchantsPage} />
+        <Route path="/drivers" component={DriversPage} />
+        <Route path="/reviews-ratings" component={ReviewsRatingsPage} />
         <Route path="/:path*" component={NotFound} />
       </Switch>
     );
@@ -180,6 +186,9 @@ function AppContent() {
               <Route path="/settings" component={Settings} />
               <Route path="/product/:id" component={ProductDetail} />
               <Route path="/merchant/:id" component={MerchantShop} />
+              <Route path="/merchants" component={MerchantsPage} />
+              <Route path="/drivers" component={DriversPage} />
+              <Route path="/reviews-ratings" component={ReviewsRatingsPage} />
               <Route component={NotFound} />
             </Switch>
           </main>

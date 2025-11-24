@@ -329,7 +329,13 @@ export default function Landing() {
           </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {FEATURES.map((feature, i) => (
+          {FEATURES.map((feature, i) => {
+            let href = "/";
+            if (feature.title === "Merchants") href = "/merchants";
+            else if (feature.title === "Delivery Drivers") href = "/drivers";
+            else if (feature.title === "Reviews & Ratings") href = "/reviews-ratings";
+            
+            return (
             <Button
               key={i}
               variant="ghost"
@@ -337,7 +343,7 @@ export default function Landing() {
               className="h-auto p-0 hover:no-default-hover-elevate"
               data-testid={`feature-card-${i}`}
             >
-              <a href="/">
+              <a href={href}>
                 <Card className="w-full hover-elevate transition-all cursor-pointer h-full">
                   <CardHeader className="pb-0">
                     <div className="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
@@ -361,7 +367,8 @@ export default function Landing() {
                 </Card>
               </a>
             </Button>
-          ))}
+            );
+          })}
         </div>
       </section>
 
