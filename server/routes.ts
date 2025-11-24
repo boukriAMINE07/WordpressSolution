@@ -69,7 +69,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // ============================================
   // PRODUCT ROUTES
   // ============================================
-  app.get('/api/products', isAuthenticated, async (req: any, res) => {
+  app.get('/api/products', async (req: any, res) => {
     try {
       const { supplierId } = req.query;
       const products = await storage.getProducts(supplierId);
@@ -80,7 +80,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get('/api/products/:id', isAuthenticated, async (req, res) => {
+  app.get('/api/products/:id', async (req, res) => {
     try {
       const { id } = req.params;
       const product = await storage.getProduct(id);
