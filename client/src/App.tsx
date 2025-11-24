@@ -62,6 +62,7 @@ function AppContent() {
         <Route path="/drivers" component={DriversPage} />
         <Route path="/reviews-ratings" component={ReviewsRatingsPage} />
         <Route path="/backoffice" component={Backoffice} />
+        <Route path="/backoffice/:actor/:page" component={BackofficeActor} />
         <Route path="/backoffice/:actor" component={BackofficeActor} />
         <Route path="/:path*" component={NotFound} />
       </Switch>
