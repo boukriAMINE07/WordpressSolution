@@ -35,33 +35,6 @@ export default function CommercantDashboard() {
     }
   });
 
-  useEffect(() => {
-    if (!authLoading && !isAuthenticated) {
-      toast({
-        title: t("common.unauthorized"),
-        description: t("common.loggedOut"),
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        // No login required;
-      }, 500);
-    }
-  }, [isAuthenticated, authLoading, toast, t]);
-
-  if (authLoading) {
-    return (
-      <div className="p-6 space-y-6">
-        <Skeleton className="h-10 w-64" />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {[1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-32" />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (!user) return null;
 
   return (
     <div className="p-6 space-y-6">
