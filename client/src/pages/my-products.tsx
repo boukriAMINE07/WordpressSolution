@@ -45,13 +45,14 @@ export default function MyProducts() {
     }
   });
 
-  const { data: products = [], isLoading } = useQuery({
+  const { data: products = [], isLoading, refetch } = useQuery({
     queryKey: ['/api/products'],
     queryFn: async () => {
       const res = await fetch('/api/products');
       if (!res.ok) throw new Error('Failed to fetch products');
       return res.json();
-    }
+    },
+    staleTime: 0,
   });
 
   const createProductMutation = useMutation({
@@ -75,7 +76,7 @@ export default function MyProducts() {
     onSuccess: () => {
       toast({ title: t("common.success"), description: t("messages.productCreatedSuccessfully") });
       resetForm();
-      queryClient.invalidateQueries({ queryKey: ['/api/products'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 
@@ -107,7 +108,7 @@ export default function MyProducts() {
     onSuccess: () => {
       toast({ title: t("common.success"), description: "Product updated successfully" });
       resetForm();
-      queryClient.invalidateQueries({ queryKey: ['/api/products'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 
@@ -124,7 +125,7 @@ export default function MyProducts() {
     },
     onSuccess: () => {
       toast({ title: t("common.success"), description: "Product deleted successfully" });
-      queryClient.invalidateQueries({ queryKey: ['/api/products'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 
