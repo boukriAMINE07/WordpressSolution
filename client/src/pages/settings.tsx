@@ -45,16 +45,16 @@ export default function Settings() {
           <CardContent className="space-y-6">
             <div className="flex items-center gap-6">
               <Avatar className="w-20 h-20">
-                <AvatarImage src={user.profileImageUrl || undefined} />
+                <AvatarImage src={user?.profileImageUrl || undefined} />
                 <AvatarFallback>
-                  {user.firstName?.[0]?.toUpperCase() || user.email?.[0]?.toUpperCase() || 'U'}
+                  {user?.firstName?.[0]?.toUpperCase() || user?.email?.[0]?.toUpperCase() || 'U'}
                 </AvatarFallback>
               </Avatar>
               <div>
-                <p className="font-medium">{user.firstName} {user.lastName}</p>
-                <p className="text-sm text-muted-foreground">{user.email}</p>
+                <p className="font-medium">{user?.firstName || ''} {user?.lastName || ''}</p>
+                <p className="text-sm text-muted-foreground">{user?.email || 'N/A'}</p>
                 <Badge className="mt-2" data-testid="badge-user-role">
-                  {roleLabels[user.role] || user.role}
+                  {user?.role ? roleLabels[user.role] || user.role : 'Guest'}
                 </Badge>
               </div>
             </div>
@@ -64,7 +64,7 @@ export default function Settings() {
                 <Label htmlFor="firstName">First Name</Label>
                 <Input
                   id="firstName"
-                  defaultValue={user.firstName || ""}
+                  defaultValue={user?.firstName || ""}
                   data-testid="input-first-name"
                 />
               </div>
@@ -72,7 +72,7 @@ export default function Settings() {
                 <Label htmlFor="lastName">Last Name</Label>
                 <Input
                   id="lastName"
-                  defaultValue={user.lastName || ""}
+                  defaultValue={user?.lastName || ""}
                   data-testid="input-last-name"
                 />
               </div>
@@ -83,7 +83,7 @@ export default function Settings() {
               <Input
                 id="email"
                 type="email"
-                defaultValue={user.email || ""}
+                defaultValue={user?.email || ""}
                 data-testid="input-email"
               />
             </div>
@@ -93,18 +93,18 @@ export default function Settings() {
               <Input
                 id="phone"
                 type="tel"
-                defaultValue={user.phone || ""}
+                defaultValue={user?.phone || ""}
                 placeholder="+1 (555) 000-0000"
                 data-testid="input-phone"
               />
             </div>
 
-            {(user.role === 'fournisseur' || user.role === 'commercant') && (
+            {(user?.role === 'fournisseur' || user?.role === 'commercant') && (
               <div className="space-y-2">
                 <Label htmlFor="businessName">Business Name</Label>
                 <Input
                   id="businessName"
-                  defaultValue={user.businessName || ""}
+                  defaultValue={user?.businessName || ""}
                   placeholder="Your business name"
                   data-testid="input-business-name"
                 />
@@ -115,7 +115,7 @@ export default function Settings() {
               <Label htmlFor="address">Address</Label>
               <Textarea
                 id="address"
-                defaultValue={user.address || ""}
+                defaultValue={user?.address || ""}
                 placeholder="Enter your address"
                 rows={3}
                 data-testid="input-address"

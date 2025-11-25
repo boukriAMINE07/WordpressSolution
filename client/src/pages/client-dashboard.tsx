@@ -20,7 +20,7 @@ export default function ClientDashboard() {
           Welcome to MarketHub
         </h1>
         <p className="text-muted-foreground">
-          Hi {user.firstName || user.email}, discover amazing products from our merchants
+          Hi {user?.firstName || user?.email || 'Guest'}, discover amazing products from our merchants
         </p>
       </div>
 

@@ -25,7 +25,7 @@ export default function FournisseurDashboard() {
             {t("dashboard.supplierDashboard")}
           </h1>
           <p className="text-muted-foreground mt-1">
-            {t("common.home")}, {user.firstName || user.email}
+            {t("common.home")}, {user?.firstName || user?.email || 'Guest'}
           </p>
         </div>
         <Button asChild data-testid="button-add-product">

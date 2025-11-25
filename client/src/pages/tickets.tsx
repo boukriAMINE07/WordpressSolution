@@ -23,10 +23,10 @@ export default function Tickets() {
             Support Tickets
           </h1>
           <p className="text-muted-foreground mt-1">
-            {user.role === 'charge_clientele' ? 'Manage customer support tickets' : 'Get help with your issues'}
+            {user?.role === 'charge_clientele' ? 'Manage customer support tickets' : 'Get help with your issues'}
           </p>
         </div>
-        {user.role !== 'charge_clientele' && (
+        {user?.role !== 'charge_clientele' && (
           <Button data-testid="button-create-ticket">
             <Plus className="w-4 h-4 mr-2" />
             Create Ticket
@@ -63,7 +63,7 @@ export default function Tickets() {
                 <AlertCircle className="w-16 h-16 mx-auto mb-4 opacity-50" />
                 <p className="text-lg">No support tickets</p>
                 <p className="text-sm">
-                  {user.role === 'charge_clientele' 
+                  {user?.role === 'charge_clientele' 
                     ? 'Tickets will appear here when users need support'
                     : 'Create a ticket if you need help'}
                 </p>

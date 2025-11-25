@@ -22,7 +22,7 @@ export default function LivreurDashboard() {
             Driver Dashboard
           </h1>
           <p className="text-muted-foreground mt-1">
-            Welcome back, {user.firstName || user.email}
+            Welcome back, {user?.firstName || user?.email || 'Guest'}
           </p>
         </div>
         <Button asChild data-testid="button-view-deliveries">

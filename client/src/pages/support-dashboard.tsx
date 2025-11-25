@@ -23,7 +23,7 @@ export default function SupportDashboard() {
             Customer Support Dashboard
           </h1>
           <p className="text-muted-foreground mt-1">
-            Welcome back, {user.firstName || user.email}
+            Welcome back, {user?.firstName || user?.email || 'Guest'}
           </p>
         </div>
       </div>

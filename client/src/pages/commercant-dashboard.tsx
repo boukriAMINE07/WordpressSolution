@@ -44,7 +44,7 @@ export default function CommercantDashboard() {
             {t("dashboard.merchantDashboard")}
           </h1>
           <p className="text-muted-foreground mt-1">
-            {t("common.home")}, {user.businessName || user.firstName || user.email}
+            {t("common.home")}, {user?.businessName || user?.firstName || user?.email || 'Guest'}
           </p>
         </div>
         <Button asChild data-testid="button-browse-catalog">
