@@ -55,3 +55,10 @@ export const queryClient = new QueryClient({
     },
   },
 });
+
+// Force refetch on invalidation
+const originalInvalidateQueries = queryClient.invalidateQueries.bind(queryClient);
+queryClient.invalidateQueries = async function(filters: any = {}, options: any = {}) {
+  await originalInvalidateQueries(filters);
+  await queryClient.refetchQueries(filters);
+};

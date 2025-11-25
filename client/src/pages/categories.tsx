@@ -30,13 +30,14 @@ export default function Categories() {
     );
   }
 
-  const { data: categories = [], isLoading: isCategoriesLoading } = useQuery({
+  const { data: categories = [], isLoading: isCategoriesLoading, refetch } = useQuery({
     queryKey: ['/api/categories'],
     queryFn: async () => {
       const res = await fetch('/api/categories');
       if (!res.ok) throw new Error('Failed to fetch categories');
       return res.json();
-    }
+    },
+    staleTime: 0,
   });
 
   const createMutation = useMutation({
@@ -47,7 +48,7 @@ export default function Categories() {
       toast({ title: t("common.success"), description: "Category created successfully" });
       setFormData({ name: "", description: "" });
       setIsDialogOpen(false);
-      queryClient.invalidateQueries({ queryKey: ['/api/categories'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 
@@ -69,7 +70,7 @@ export default function Categories() {
       setFormData({ name: "", description: "" });
       setEditingId(null);
       setIsDialogOpen(false);
-      queryClient.invalidateQueries({ queryKey: ['/api/categories'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 
@@ -86,7 +87,7 @@ export default function Categories() {
     },
     onSuccess: () => {
       toast({ title: t("common.success"), description: "Category deleted successfully" });
-      queryClient.invalidateQueries({ queryKey: ['/api/categories'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 

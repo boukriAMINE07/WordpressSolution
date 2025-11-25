@@ -16,13 +16,14 @@ export function CategoriesManager() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState({ name: "", description: "" });
 
-  const { data: categories = [], isLoading } = useQuery({
+  const { data: categories = [], isLoading, refetch } = useQuery({
     queryKey: ['/api/categories'],
     queryFn: async () => {
       const res = await fetch('/api/categories');
       if (!res.ok) throw new Error('Failed to fetch categories');
       return res.json();
-    }
+    },
+    staleTime: 0,
   });
 
   const createMutation = useMutation({
@@ -33,7 +34,7 @@ export function CategoriesManager() {
       toast({ title: "Success", description: "Category created successfully" });
       setFormData({ name: "", description: "" });
       setIsDialogOpen(false);
-      queryClient.invalidateQueries({ queryKey: ['/api/categories'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 
@@ -53,7 +54,7 @@ export function CategoriesManager() {
       setFormData({ name: "", description: "" });
       setEditingId(null);
       setIsDialogOpen(false);
-      queryClient.invalidateQueries({ queryKey: ['/api/categories'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 
@@ -70,7 +71,7 @@ export function CategoriesManager() {
     },
     onSuccess: () => {
       toast({ title: "Success", description: "Category deleted successfully" });
-      queryClient.invalidateQueries({ queryKey: ['/api/categories'] });
+      refetch();
     },
     onError: (error: any) => {
       toast({ 
