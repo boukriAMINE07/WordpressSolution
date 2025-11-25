@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Users, Building2, Truck, ShoppingCart, Headphones } from "lucide-react";
 import { Link } from "wouter";
-import { useState, useEffect, useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 const ACTORS = [
   {
@@ -13,7 +13,6 @@ const ACTORS = [
     description: 'Manage product suppliers and their inventory',
     icon: Building2,
     color: 'bg-blue-500',
-    count: 0,
   },
   {
     id: 'commercant',
@@ -21,7 +20,6 @@ const ACTORS = [
     description: 'Manage merchant stores and orders',
     icon: ShoppingCart,
     color: 'bg-green-500',
-    count: 0,
   },
   {
     id: 'livreur',
@@ -29,7 +27,6 @@ const ACTORS = [
     description: 'Manage delivery fleet and tracking',
     icon: Truck,
     color: 'bg-orange-500',
-    count: 0,
   },
   {
     id: 'client',
@@ -37,7 +34,6 @@ const ACTORS = [
     description: 'Manage customer accounts and orders',
     icon: ShoppingCart,
     color: 'bg-purple-500',
-    count: 0,
   },
   {
     id: 'charge_clientele',
@@ -45,18 +41,22 @@ const ACTORS = [
     description: 'Manage customer support tickets and issues',
     icon: Headphones,
     color: 'bg-pink-500',
-    count: 0,
   },
 ];
 
 export default function Backoffice() {
-  const [isLoading, setIsLoading] = useState(true);
+  const { data: users = [], isLoading } = useQuery({
+    queryKey: ['/api/users'],
+    queryFn: async () => {
+      const res = await fetch('/api/users');
+      if (!res.ok) return [];
+      return res.json();
+    }
+  });
 
-  useEffect(() => {
-    setIsLoading(false);
-  }, []);
-
-  const actorsMemo = useMemo(() => ACTORS, []);
+  const getCounts = (role: string) => {
+    return users.filter((u: any) => u.role === role).length;
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -75,25 +75,29 @@ export default function Backoffice() {
 
       {/* Content */}
       <div className="max-w-7xl mx-auto px-6 py-12">
-        {isLoading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[...Array(5)].map((_, i) => (
-              <Card key={i}>
-                <CardHeader>
-                  <Skeleton className="h-12 w-12 rounded-lg mb-4" />
-                  <Skeleton className="h-6 w-40 mb-2" />
-                  <Skeleton className="h-4 w-full" />
-                </CardHeader>
-                <CardContent>
-                  <Skeleton className="h-10 w-full" />
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {actorsMemo.map((actor) => {
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {isLoading ? (
+            <>
+              {[...Array(5)].map((_, i) => (
+                <Card key={i}>
+                  <CardHeader>
+                    <div className="flex items-start justify-between mb-4">
+                      <Skeleton className="h-12 w-12 rounded-lg" />
+                      <Skeleton className="h-6 w-10 rounded" />
+                    </div>
+                    <Skeleton className="h-6 w-40 mb-2" />
+                    <Skeleton className="h-4 w-full" />
+                  </CardHeader>
+                  <CardContent>
+                    <Skeleton className="h-10 w-full" />
+                  </CardContent>
+                </Card>
+              ))}
+            </>
+          ) : (
+            ACTORS.map((actor) => {
               const Icon = actor.icon;
+              const count = getCounts(actor.id);
               return (
                 <Link key={actor.id} href={`/backoffice/${actor.id}`}>
                   <Card className="hover-elevate transition-all cursor-pointer h-full" data-testid={`actor-card-${actor.id}`}>
@@ -102,7 +106,7 @@ export default function Backoffice() {
                         <div className={`${actor.color} rounded-lg p-3`}>
                           <Icon className="w-6 h-6 text-white" />
                         </div>
-                        <Badge variant="outline">{actor.count}</Badge>
+                        <Badge variant="outline">{count}</Badge>
                       </div>
                       <CardTitle className="text-xl">{actor.title}</CardTitle>
                       <CardDescription>{actor.description}</CardDescription>
@@ -115,9 +119,9 @@ export default function Backoffice() {
                   </Card>
                 </Link>
               );
-            })}
-          </div>
-        )}
+            })
+          )}
+        </div>
       </div>
     </div>
   );
