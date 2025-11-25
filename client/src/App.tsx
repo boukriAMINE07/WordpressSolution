@@ -28,7 +28,7 @@ import Catalog from "@/pages/catalog";
 import Tickets from "@/pages/tickets";
 import Settings from "@/pages/settings";
 import Categories from "@/pages/categories";
-import { Bell, ChevronDown } from "lucide-react";
+import { Bell, ChevronDown, LayoutGrid } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -134,6 +134,12 @@ function AppContent() {
                   ))}
                 </DropdownMenuContent>
               </DropdownMenu>
+              <Button variant="outline" size="sm" asChild data-testid="button-backoffice-nav">
+                <a href="/backoffice" className="gap-2">
+                  <LayoutGrid className="w-4 h-4" />
+                  <span className="text-xs font-semibold">Backoffice</span>
+                </a>
+              </Button>
             </div>
             <div className="flex items-center gap-4">
               <Button variant="ghost" size="icon" className="relative" data-testid="button-notifications">
