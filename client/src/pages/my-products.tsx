@@ -17,6 +17,7 @@ export default function MyProducts() {
   const { t } = useTranslation();
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [formData, setFormData] = useState({ 
     name: "", 
@@ -73,12 +74,7 @@ export default function MyProducts() {
     },
     onSuccess: () => {
       toast({ title: t("common.success"), description: t("messages.productCreatedSuccessfully") });
-      setFormData({ 
-        name: "", price: "", stock: "", description: "", brand: "", sku: "", categoryId: "",
-        specifications: "", weight: "", dimensions: "", warranty: "", imageUrl: "", images: [] 
-      });
-      setImageInput("");
-      setIsDialogOpen(false);
+      resetForm();
       queryClient.invalidateQueries({ queryKey: ['/api/products'] });
     },
     onError: (error: any) => {
@@ -90,12 +86,105 @@ export default function MyProducts() {
     }
   });
 
+  const updateProductMutation = useMutation({
+    mutationFn: async (data: typeof formData) => {
+      return apiRequest('PATCH', `/api/products/${editingProductId}`, {
+        name: data.name,
+        brand: data.brand || null,
+        sku: data.sku || null,
+        categoryId: data.categoryId || null,
+        price: parseFloat(data.price),
+        stock: parseInt(data.stock),
+        description: data.description || null,
+        specifications: data.specifications || null,
+        weight: data.weight || null,
+        dimensions: data.dimensions || null,
+        warranty: data.warranty || null,
+        imageUrl: data.imageUrl || null,
+        images: data.images.length > 0 ? data.images : null,
+      });
+    },
+    onSuccess: () => {
+      toast({ title: t("common.success"), description: "Product updated successfully" });
+      resetForm();
+      queryClient.invalidateQueries({ queryKey: ['/api/products'] });
+    },
+    onError: (error: any) => {
+      toast({ 
+        title: t("common.error"), 
+        description: error?.message || "Failed to update product",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const deleteProductMutation = useMutation({
+    mutationFn: async (productId: string) => {
+      return apiRequest('DELETE', `/api/products/${productId}`, null);
+    },
+    onSuccess: () => {
+      toast({ title: t("common.success"), description: "Product deleted successfully" });
+      queryClient.invalidateQueries({ queryKey: ['/api/products'] });
+    },
+    onError: (error: any) => {
+      toast({ 
+        title: t("common.error"), 
+        description: error?.message || "Failed to delete product",
+        variant: "destructive"
+      });
+    }
+  });
+
+  const resetForm = () => {
+    setFormData({ 
+      name: "", price: "", stock: "", description: "", brand: "", sku: "", categoryId: "",
+      specifications: "", weight: "", dimensions: "", warranty: "", imageUrl: "", images: [] 
+    });
+    setImageInput("");
+    setEditingProductId(null);
+    setIsDialogOpen(false);
+  };
+
   const handleCreateProduct = () => {
     if (!formData.name || !formData.price || !formData.stock) {
       toast({ title: t("common.error"), description: t("forms.fillAllFields"), variant: "destructive" });
       return;
     }
     createProductMutation.mutate(formData);
+  };
+
+  const handleEditProduct = (product: any) => {
+    setEditingProductId(product.id);
+    setFormData({
+      name: product.name,
+      price: product.price.toString(),
+      stock: product.stock.toString(),
+      description: product.description || "",
+      brand: product.brand || "",
+      sku: product.sku || "",
+      categoryId: product.categoryId || "",
+      specifications: product.specifications || "",
+      weight: product.weight || "",
+      dimensions: product.dimensions || "",
+      warranty: product.warranty || "",
+      imageUrl: product.imageUrl || "",
+      images: product.images || [],
+    });
+    setIsDialogOpen(true);
+  };
+
+  const handleUpdateProduct = () => {
+    if (!formData.name || !formData.price || !formData.stock) {
+      toast({ title: t("common.error"), description: t("forms.fillAllFields"), variant: "destructive" });
+      return;
+    }
+    updateProductMutation.mutate(formData);
+  };
+
+  const handleDeleteProduct = (productId: string) => {
+    if (confirm("Are you sure you want to delete this product?")) {
+      deleteProductMutation.mutate(productId);
+    }
   };
 
   const handleAddImage = () => {
@@ -120,18 +209,28 @@ export default function MyProducts() {
             {t("messages.manageProductInventory")}
           </p>
         </div>
-        <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <Dialog open={isDialogOpen} onOpenChange={(open) => {
+          if (!open) resetForm();
+          setIsDialogOpen(open);
+        }}>
           <DialogTrigger asChild>
-            <Button data-testid="button-add-product">
+            <Button data-testid="button-add-product" onClick={() => {
+              setEditingProductId(null);
+              setFormData({ 
+                name: "", price: "", stock: "", description: "", brand: "", sku: "", categoryId: "",
+                specifications: "", weight: "", dimensions: "", warranty: "", imageUrl: "", images: [] 
+              });
+              setImageInput("");
+            }}>
               <Plus className="w-4 h-4 mr-2" />
               {t("buttons.addProduct")}
             </Button>
           </DialogTrigger>
           <DialogContent className="max-w-2xl">
             <DialogHeader>
-              <DialogTitle>{t("products.addNewProduct")}</DialogTitle>
+              <DialogTitle>{editingProductId ? "Edit Product" : t("products.addNewProduct")}</DialogTitle>
               <DialogDescription>
-                {t("products.createNewProductInStore")}
+                {editingProductId ? "Update product details" : t("products.createNewProductInStore")}
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4 max-h-[60vh] overflow-y-auto">
@@ -326,16 +425,16 @@ export default function MyProducts() {
               </div>
             </div>
             <DialogFooter>
-              <Button variant="outline" onClick={() => setIsDialogOpen(false)} disabled={createProductMutation.isPending}>
+              <Button variant="outline" onClick={() => resetForm()} disabled={createProductMutation.isPending || updateProductMutation.isPending}>
                 {t("common.cancel")}
               </Button>
               <Button 
-                onClick={handleCreateProduct} 
-                disabled={createProductMutation.isPending}
+                onClick={editingProductId ? handleUpdateProduct : handleCreateProduct} 
+                disabled={createProductMutation.isPending || updateProductMutation.isPending}
                 data-testid="button-save-product"
               >
-                {createProductMutation.isPending && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
-                {t("buttons.createProduct")}
+                {(createProductMutation.isPending || updateProductMutation.isPending) && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}
+                {editingProductId ? "Update Product" : t("buttons.createProduct")}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -403,12 +502,24 @@ export default function MyProducts() {
                 )}
               </CardContent>
               <CardFooter className="gap-2 flex justify-end">
-                <Button variant="outline" size="sm" data-testid={`button-edit-${product.id}`}>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => handleEditProduct(product)}
+                  data-testid={`button-edit-${product.id}`}
+                >
                   <Edit className="w-4 h-4 mr-1" />
                   {t("common.edit")}
                 </Button>
-                <Button variant="outline" size="sm" className="text-red-600" data-testid={`button-delete-${product.id}`}>
-                  <Trash2 className="w-4 h-4 mr-1" />
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="text-red-600" 
+                  onClick={() => handleDeleteProduct(product.id)}
+                  disabled={deleteProductMutation.isPending}
+                  data-testid={`button-delete-${product.id}`}
+                >
+                  {deleteProductMutation.isPending ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Trash2 className="w-4 h-4 mr-1" />}
                   {t("common.delete")}
                 </Button>
               </CardFooter>
