@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Users, Building2, Truck, ShoppingCart, Headphones } from "lucide-react";
 import { Link } from "wouter";
+import { useState, useEffect, useMemo } from "react";
 
 const ACTORS = [
   {
@@ -48,6 +50,14 @@ const ACTORS = [
 ];
 
 export default function Backoffice() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    setIsLoading(false);
+  }, []);
+
+  const actorsMemo = useMemo(() => ACTORS, []);
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
@@ -65,32 +75,49 @@ export default function Backoffice() {
 
       {/* Content */}
       <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {ACTORS.map((actor) => {
-            const Icon = actor.icon;
-            return (
-              <Link key={actor.id} href={`/backoffice/${actor.id}`}>
-                <Card className="hover-elevate transition-all cursor-pointer h-full" data-testid={`actor-card-${actor.id}`}>
-                  <CardHeader>
-                    <div className="flex items-start justify-between mb-4">
-                      <div className={`${actor.color} rounded-lg p-3`}>
-                        <Icon className="w-6 h-6 text-white" />
+        {isLoading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[...Array(5)].map((_, i) => (
+              <Card key={i}>
+                <CardHeader>
+                  <Skeleton className="h-12 w-12 rounded-lg mb-4" />
+                  <Skeleton className="h-6 w-40 mb-2" />
+                  <Skeleton className="h-4 w-full" />
+                </CardHeader>
+                <CardContent>
+                  <Skeleton className="h-10 w-full" />
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {actorsMemo.map((actor) => {
+              const Icon = actor.icon;
+              return (
+                <Link key={actor.id} href={`/backoffice/${actor.id}`}>
+                  <Card className="hover-elevate transition-all cursor-pointer h-full" data-testid={`actor-card-${actor.id}`}>
+                    <CardHeader>
+                      <div className="flex items-start justify-between mb-4">
+                        <div className={`${actor.color} rounded-lg p-3`}>
+                          <Icon className="w-6 h-6 text-white" />
+                        </div>
+                        <Badge variant="outline">{actor.count}</Badge>
                       </div>
-                      <Badge variant="outline">{actor.count}</Badge>
-                    </div>
-                    <CardTitle className="text-xl">{actor.title}</CardTitle>
-                    <CardDescription>{actor.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Button className="w-full" variant="outline">
-                      Access Dashboard
-                    </Button>
-                  </CardContent>
-                </Card>
-              </Link>
-            );
-          })}
-        </div>
+                      <CardTitle className="text-xl">{actor.title}</CardTitle>
+                      <CardDescription>{actor.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <Button className="w-full" variant="outline">
+                        Access Dashboard
+                      </Button>
+                    </CardContent>
+                  </Card>
+                </Link>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
