@@ -23,6 +23,7 @@ import {
   ClipboardList,
   ShoppingBag,
   AlertCircle,
+  FolderOpen,
 } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import type { User, UserRole } from "@shared/schema";
@@ -53,6 +54,7 @@ const menuItems: Record<UserRole, Array<{ title: string; url: string; icon: any 
   commercant: [
     { title: "Dashboard", url: "", icon: LayoutDashboard },
     { title: "Catalog", url: "catalog", icon: PackageSearch },
+    { title: "Categories", url: "categories", icon: FolderOpen },
     { title: "My Products", url: "my-products", icon: Package },
     { title: "Orders", url: "orders", icon: FileText },
     { title: "Messages", url: "messages", icon: MessageSquare },

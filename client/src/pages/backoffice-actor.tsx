@@ -27,6 +27,7 @@ import Deliveries from "@/pages/deliveries";
 import Shop from "@/pages/shop";
 import Catalog from "@/pages/catalog";
 import Tickets from "@/pages/tickets";
+import Categories from "@/pages/categories";
 
 const DASHBOARDS: Record<string, any> = {
   fournisseur: FournisseurDashboard,
@@ -45,6 +46,7 @@ const PAGE_COMPONENTS: Record<string, any> = {
   shop: Shop,
   catalog: Catalog,
   tickets: Tickets,
+  categories: Categories,
 };
 
 export default function BackofficeActorPage() {
