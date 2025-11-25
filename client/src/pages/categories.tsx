@@ -42,7 +42,8 @@ export default function Categories() {
 
   const createMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
-      return apiRequest('POST', '/api/categories', data);
+      const res = await apiRequest('POST', '/api/categories', data);
+      return res.json();
     },
     onSuccess: () => {
       toast({ title: t("common.success"), description: "Category created successfully" });
@@ -63,7 +64,8 @@ export default function Categories() {
 
   const updateMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
-      return apiRequest('PATCH', `/api/categories/${editingId}`, data);
+      const res = await apiRequest('PATCH', `/api/categories/${editingId}`, data);
+      return res.json();
     },
     onSuccess: () => {
       toast({ title: t("common.success"), description: "Category updated successfully" });
@@ -83,7 +85,8 @@ export default function Categories() {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      return apiRequest('DELETE', `/api/categories/${id}`, null);
+      const res = await apiRequest('DELETE', `/api/categories/${id}`, null);
+      return res.json();
     },
     onSuccess: () => {
       toast({ title: t("common.success"), description: "Category deleted successfully" });
