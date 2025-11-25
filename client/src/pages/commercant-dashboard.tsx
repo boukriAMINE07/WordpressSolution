@@ -6,14 +6,33 @@ import { StatCard } from "@/components/stat-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ShoppingCart, DollarSign, Truck, Star, Plus } from "lucide-react";
+import { ShoppingCart, DollarSign, Truck, Star, Plus, Folder, Package, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useQuery } from "@tanstack/react-query";
 
 export default function CommercantDashboard() {
   const { t } = useTranslation();
   const { user, isAuthenticated, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
+
+  const { data: categories = [] } = useQuery({
+    queryKey: ['/api/categories'],
+    queryFn: async () => {
+      const res = await fetch('/api/categories');
+      if (!res.ok) throw new Error('Failed to fetch categories');
+      return res.json();
+    }
+  });
+
+  const { data: products = [] } = useQuery({
+    queryKey: ['/api/products'],
+    queryFn: async () => {
+      const res = await fetch('/api/products');
+      if (!res.ok) throw new Error('Failed to fetch products');
+      return res.json();
+    }
+  });
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) {
@@ -127,6 +146,58 @@ export default function CommercantDashboard() {
           </Tabs>
         </CardContent>
       </Card>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Folder className="w-5 h-5 text-primary" />
+              Product Categories
+            </CardTitle>
+            <CardDescription>Manage your product categories</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+              <div>
+                <p className="font-semibold text-lg">{categories.length}</p>
+                <p className="text-sm text-muted-foreground">Categories created</p>
+              </div>
+              <Folder className="w-8 h-8 text-muted-foreground opacity-50" />
+            </div>
+            <Button asChild className="w-full" data-testid="button-manage-categories">
+              <Link href="/categories">
+                Manage Categories
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Package className="w-5 h-5 text-primary" />
+              My Products
+            </CardTitle>
+            <CardDescription>Organize your inventory</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
+              <div>
+                <p className="font-semibold text-lg">{products.length}</p>
+                <p className="text-sm text-muted-foreground">Products uploaded</p>
+              </div>
+              <Package className="w-8 h-8 text-muted-foreground opacity-50" />
+            </div>
+            <Button asChild className="w-full" data-testid="button-manage-products">
+              <Link href="/my-products">
+                Manage Products
+                <ArrowRight className="w-4 h-4 ml-2" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+      </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
