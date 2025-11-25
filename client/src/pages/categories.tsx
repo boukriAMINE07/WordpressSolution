@@ -46,7 +46,7 @@ export default function Categories() {
     return null;
   }
 
-  const { data: categories = [], isLoading } = useQuery({
+  const { data: categories = [], isLoading: isCategoriesLoading } = useQuery({
     queryKey: ['/api/categories'],
     queryFn: async () => {
       const res = await fetch('/api/categories');
@@ -164,7 +164,7 @@ export default function Categories() {
         </div>
         <Dialog open={isDialogOpen} onOpenChange={onOpenChange}>
           <DialogTrigger asChild>
-            <Button data-testid="button-add-category">
+            <Button data-testid="button-add-category" disabled={isLoading}>
               <Plus className="w-4 h-4 mr-2" />
               Add Category
             </Button>
@@ -225,7 +225,7 @@ export default function Categories() {
         />
       </div>
 
-      {isLoading ? (
+      {isCategoriesLoading ? (
         <div className="flex items-center justify-center h-32">
           <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
         </div>

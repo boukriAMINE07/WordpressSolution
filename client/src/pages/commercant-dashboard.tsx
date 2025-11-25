@@ -6,10 +6,11 @@ import { StatCard } from "@/components/stat-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { ShoppingCart, DollarSign, Truck, Star, Plus, Folder, Package, ArrowRight } from "lucide-react";
+import { ShoppingCart, DollarSign, Truck, Star, Plus, Package, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
+import { CategoriesManager } from "@/components/categories-manager";
 
 export default function CommercantDashboard() {
   const { t } = useTranslation();
@@ -147,33 +148,10 @@ export default function CommercantDashboard() {
         </CardContent>
       </Card>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Folder className="w-5 h-5 text-primary" />
-              Product Categories
-            </CardTitle>
-            <CardDescription>Manage your product categories</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="flex items-center justify-between p-3 bg-muted rounded-lg">
-              <div>
-                <p className="font-semibold text-lg">{categories.length}</p>
-                <p className="text-sm text-muted-foreground">Categories created</p>
-              </div>
-              <Folder className="w-8 h-8 text-muted-foreground opacity-50" />
-            </div>
-            <Button asChild className="w-full" data-testid="button-manage-categories">
-              <Link href="/categories">
-                Manage Categories
-                <ArrowRight className="w-4 h-4 ml-2" />
-              </Link>
-            </Button>
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <CategoriesManager />
 
-        <Card>
+        <Card data-testid="card-products-manager">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Package className="w-5 h-5 text-primary" />
