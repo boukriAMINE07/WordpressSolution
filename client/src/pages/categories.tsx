@@ -17,18 +17,6 @@ export default function Categories() {
   const { t } = useTranslation();
   const { toast } = useToast();
   const { user, isLoading } = useAuth();
-  const [, navigate] = useLocation();
-
-  useEffect(() => {
-    if (!isLoading && (!user || user.role !== 'commercant')) {
-      navigate('/');
-      toast({
-        title: t("common.unauthorized"),
-        description: "Categories management is only available for merchants",
-        variant: "destructive",
-      });
-    }
-  }, [user, isLoading, navigate, toast, t]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
@@ -40,10 +28,6 @@ export default function Categories() {
         <Loader2 className="w-8 h-8 animate-spin text-muted-foreground" />
       </div>
     );
-  }
-
-  if (!user || user.role !== 'commercant') {
-    return null;
   }
 
   const { data: categories = [], isLoading: isCategoriesLoading } = useQuery({
@@ -73,6 +57,8 @@ export default function Categories() {
       });
     }
   });
+
+  const isEditingDisabled = !user || (user.role !== 'commercant' && user.role !== 'fournisseur');
 
   const updateMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
@@ -247,6 +233,7 @@ export default function Categories() {
                       variant="ghost"
                       size="icon"
                       onClick={() => handleEdit(cat)}
+                      disabled={isEditingDisabled}
                       data-testid={`button-edit-category-${cat.id}`}
                     >
                       <Edit className="w-4 h-4" />
@@ -255,7 +242,7 @@ export default function Categories() {
                       variant="ghost"
                       size="icon"
                       onClick={() => handleDelete(cat.id)}
-                      disabled={deleteMutation.isPending}
+                      disabled={deleteMutation.isPending || isEditingDisabled}
                       data-testid={`button-delete-category-${cat.id}`}
                     >
                       {deleteMutation.isPending ? (

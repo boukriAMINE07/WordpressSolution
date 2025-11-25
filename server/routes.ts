@@ -91,9 +91,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post('/api/categories', async (req: any, res) => {
     try {
-      if (!req.isAuthenticated()) {
-        return res.status(401).json({ message: "Unauthorized" });
-      }
       const { name, description } = req.body;
       if (!name) {
         return res.status(400).json({ message: "Category name is required" });
@@ -108,9 +105,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.patch('/api/categories/:id', async (req: any, res) => {
     try {
-      if (!req.isAuthenticated()) {
-        return res.status(401).json({ message: "Unauthorized" });
-      }
       const { id } = req.params;
       const { name, description } = req.body;
       const category = await storage.updateCategory(id, { name, description });
@@ -126,9 +120,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.delete('/api/categories/:id', async (req: any, res) => {
     try {
-      if (!req.isAuthenticated()) {
-        return res.status(401).json({ message: "Unauthorized" });
-      }
       const { id } = req.params;
       const success = await storage.deleteCategory(id);
       if (!success) {
