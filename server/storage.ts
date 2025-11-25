@@ -56,6 +56,10 @@ export interface IStorage {
 
   // Category operations
   getCategories(): Promise<ProductCategory[]>;
+  getCategory(id: string): Promise<ProductCategory | undefined>;
+  createCategory(data: { name: string; description?: string }): Promise<ProductCategory>;
+  updateCategory(id: string, data: { name?: string; description?: string }): Promise<ProductCategory | undefined>;
+  deleteCategory(id: string): Promise<boolean>;
 
   // Merchant product operations
   getMerchantProducts(merchantId: string): Promise<Array<MerchantProduct & { product: Product }>>;
@@ -166,7 +170,27 @@ export class DatabaseStorage implements IStorage {
 
   // Category operations
   async getCategories(): Promise<ProductCategory[]> {
-    return await db.select().from(productCategories);
+    return await db.select().from(productCategories).orderBy(productCategories.name);
+  }
+
+  async getCategory(id: string): Promise<ProductCategory | undefined> {
+    const [category] = await db.select().from(productCategories).where(eq(productCategories.id, id));
+    return category;
+  }
+
+  async createCategory(data: { name: string; description?: string }): Promise<ProductCategory> {
+    const [category] = await db.insert(productCategories).values(data).returning();
+    return category;
+  }
+
+  async updateCategory(id: string, data: { name?: string; description?: string }): Promise<ProductCategory | undefined> {
+    const [category] = await db.update(productCategories).set(data).where(eq(productCategories.id, id)).returning();
+    return category;
+  }
+
+  async deleteCategory(id: string): Promise<boolean> {
+    await db.delete(productCategories).where(eq(productCategories.id, id));
+    return true;
   }
 
   // Merchant product operations

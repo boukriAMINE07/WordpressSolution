@@ -25,6 +25,7 @@ export default function MyProducts() {
     description: "",
     brand: "",
     sku: "",
+    categoryId: "",
     specifications: "",
     weight: "",
     dimensions: "",
@@ -33,6 +34,15 @@ export default function MyProducts() {
     images: [] as string[]
   });
   const [imageInput, setImageInput] = useState("");
+
+  const { data: categories = [] } = useQuery({
+    queryKey: ['/api/categories'],
+    queryFn: async () => {
+      const res = await fetch('/api/categories');
+      if (!res.ok) throw new Error('Failed to fetch categories');
+      return res.json();
+    }
+  });
 
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['/api/products'],
@@ -49,6 +59,7 @@ export default function MyProducts() {
         name: data.name,
         brand: data.brand || null,
         sku: data.sku || null,
+        categoryId: data.categoryId || null,
         price: parseFloat(data.price),
         stock: parseInt(data.stock),
         description: data.description || null,
@@ -63,7 +74,7 @@ export default function MyProducts() {
     onSuccess: () => {
       toast({ title: t("common.success"), description: t("messages.productCreatedSuccessfully") });
       setFormData({ 
-        name: "", price: "", stock: "", description: "", brand: "", sku: "", 
+        name: "", price: "", stock: "", description: "", brand: "", sku: "", categoryId: "",
         specifications: "", weight: "", dimensions: "", warranty: "", imageUrl: "", images: [] 
       });
       setImageInput("");
@@ -157,6 +168,22 @@ export default function MyProducts() {
                     data-testid="input-product-sku" 
                   />
                 </div>
+              </div>
+
+              <div className="space-y-2">
+                <Label htmlFor="category">Category</Label>
+                <Select value={formData.categoryId} onValueChange={(value) => setFormData({...formData, categoryId: value})}>
+                  <SelectTrigger data-testid="select-product-category">
+                    <SelectValue placeholder="Select a category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {categories.map((cat: any) => (
+                      <SelectItem key={cat.id} value={cat.id}>
+                        {cat.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               {/* Pricing & Stock */}

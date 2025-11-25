@@ -27,6 +27,7 @@ import Shop from "@/pages/shop";
 import Catalog from "@/pages/catalog";
 import Tickets from "@/pages/tickets";
 import Settings from "@/pages/settings";
+import Categories from "@/pages/categories";
 import { Bell, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -63,6 +64,7 @@ function AppContent() {
         <Route path="/backoffice" component={Backoffice} />
         <Route path="/backoffice/:actor/:page" component={BackofficeActor} />
         <Route path="/backoffice/:actor" component={BackofficeActor} />
+        <Route path="/categories" component={Categories} />
         <Route path="/:path*" component={NotFound} />
       </Switch>
     );
@@ -184,6 +186,7 @@ function AppContent() {
               <Route path="/" component={DashboardComponent} />
               <Route path="/products" component={Products} />
               <Route path="/my-products" component={MyProducts} />
+              <Route path="/categories" component={Categories} />
               <Route path="/orders" component={Orders} />
               <Route path="/messages" component={Messages} />
               <Route path="/deliveries" component={Deliveries} />
