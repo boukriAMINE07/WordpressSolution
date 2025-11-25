@@ -60,8 +60,6 @@ export default function Categories() {
     }
   });
 
-  const isEditingDisabled = !user || (user.role !== 'commercant' && user.role !== 'fournisseur');
-
   const updateMutation = useMutation({
     mutationFn: async (data: typeof formData) => {
       const res = await apiRequest('PATCH', `/api/categories/${editingId}`, data);
@@ -237,7 +235,6 @@ export default function Categories() {
                       variant="ghost"
                       size="icon"
                       onClick={() => handleEdit(cat)}
-                      disabled={isEditingDisabled}
                       data-testid={`button-edit-category-${cat.id}`}
                     >
                       <Edit className="w-4 h-4" />
@@ -246,7 +243,7 @@ export default function Categories() {
                       variant="ghost"
                       size="icon"
                       onClick={() => handleDelete(cat.id)}
-                      disabled={deleteMutation.isPending || isEditingDisabled}
+                      disabled={deleteMutation.isPending}
                       data-testid={`button-delete-category-${cat.id}`}
                     >
                       {deleteMutation.isPending ? (
