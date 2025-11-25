@@ -12,6 +12,7 @@ import { Plus, Search, Package, Edit, Trash2, DollarSign, Loader2, Image, X } fr
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 
 export default function MyProducts() {
   const { t } = useTranslation();
@@ -19,6 +20,7 @@ export default function MyProducts() {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [deleteConfirm, setDeleteConfirm] = useState<{ open: boolean; id: string | null }>({ open: false, id: null });
   const [formData, setFormData] = useState({ 
     name: "", 
     price: "", 
@@ -183,9 +185,7 @@ export default function MyProducts() {
   };
 
   const handleDeleteProduct = (productId: string) => {
-    if (confirm("Are you sure you want to delete this product?")) {
-      deleteProductMutation.mutate(productId);
-    }
+    setDeleteConfirm({ open: true, id: productId });
   };
 
   const handleAddImage = () => {
@@ -200,7 +200,21 @@ export default function MyProducts() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <>
+      <ConfirmDialog
+        open={deleteConfirm.open}
+        title="Delete Product"
+        description="Are you sure you want to delete this product? This action cannot be undone."
+        onConfirm={() => {
+          if (deleteConfirm.id) {
+            deleteProductMutation.mutate(deleteConfirm.id);
+            setDeleteConfirm({ open: false, id: null });
+          }
+        }}
+        onCancel={() => setDeleteConfirm({ open: false, id: null })}
+        isLoading={deleteProductMutation.isPending}
+      />
+      <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-semibold" data-testid="heading-my-products">
@@ -528,6 +542,7 @@ export default function MyProducts() {
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

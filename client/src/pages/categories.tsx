@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Plus, Search, Edit, Trash2, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 import { useAuth } from "@/hooks/useAuth";
 import { useLocation } from "wouter";
 
@@ -21,6 +22,7 @@ export default function Categories() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [formData, setFormData] = useState({ name: "", description: "" });
+  const [deleteConfirm, setDeleteConfirm] = useState<{ open: boolean; id: string | null }>({ open: false, id: null });
 
   if (isLoading) {
     return (
@@ -122,9 +124,7 @@ export default function Categories() {
   };
 
   const handleDelete = (id: string) => {
-    if (confirm("Are you sure you want to delete this category?")) {
-      deleteMutation.mutate(id);
-    }
+    setDeleteConfirm({ open: true, id });
   };
 
   const filteredCategories = categories.filter((cat: any) =>
@@ -140,7 +140,21 @@ export default function Categories() {
   };
 
   return (
-    <div className="p-6 space-y-6">
+    <>
+      <ConfirmDialog
+        open={deleteConfirm.open}
+        title="Delete Category"
+        description="Are you sure you want to delete this category? This action cannot be undone."
+        onConfirm={() => {
+          if (deleteConfirm.id) {
+            deleteMutation.mutate(deleteConfirm.id);
+            setDeleteConfirm({ open: false, id: null });
+          }
+        }}
+        onCancel={() => setDeleteConfirm({ open: false, id: null })}
+        isLoading={deleteMutation.isPending}
+      />
+      <div className="p-6 space-y-6">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-semibold" data-testid="heading-categories">
@@ -267,6 +281,7 @@ export default function Categories() {
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </>
   );
 }

@@ -9,12 +9,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Plus, Edit, Trash2, Loader2, Folder } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
+import { ConfirmDialog } from "@/components/confirm-dialog";
 
 export function CategoriesManager() {
   const { toast } = useToast();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formData, setFormData] = useState({ name: "", description: "" });
+  const [deleteConfirm, setDeleteConfirm] = useState<{ open: boolean; id: string | null }>({ open: false, id: null });
 
   const { data: categories = [], isLoading, refetch } = useQuery({
     queryKey: ['/api/categories'],
@@ -108,9 +110,7 @@ export function CategoriesManager() {
   };
 
   const handleDelete = (id: string) => {
-    if (confirm("Are you sure you want to delete this category?")) {
-      deleteMutation.mutate(id);
-    }
+    setDeleteConfirm({ open: true, id });
   };
 
   const onOpenChange = (open: boolean) => {
@@ -122,7 +122,21 @@ export function CategoriesManager() {
   };
 
   return (
-    <Card data-testid="card-categories-manager">
+    <>
+      <ConfirmDialog
+        open={deleteConfirm.open}
+        title="Delete Category"
+        description="Are you sure you want to delete this category? This action cannot be undone."
+        onConfirm={() => {
+          if (deleteConfirm.id) {
+            deleteMutation.mutate(deleteConfirm.id);
+            setDeleteConfirm({ open: false, id: null });
+          }
+        }}
+        onCancel={() => setDeleteConfirm({ open: false, id: null })}
+        isLoading={deleteMutation.isPending}
+      />
+      <Card data-testid="card-categories-manager">
       <CardHeader>
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
@@ -230,5 +244,6 @@ export function CategoriesManager() {
         )}
       </CardContent>
     </Card>
+    </>
   );
 }
