@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Zap, TrendingUp, MapPin, ShieldCheck, Loader2 } from "lucide-react";
+import { Package, ShoppingCart, Truck, Users, MessageSquare, Star, ArrowRight, CheckCircle2, ChevronLeft, ChevronRight, Zap, TrendingUp, MapPin, ShieldCheck, Loader2, LayoutGrid } from "lucide-react";
 import { useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
@@ -104,8 +104,14 @@ export default function Landing() {
             </div>
             <h1 className="text-2xl font-semibold">{t('landing.title')}</h1>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <LanguageSwitcher />
+            <Button variant="outline" size="sm" asChild data-testid="button-backoffice-nav-landing">
+              <a href="/backoffice" className="gap-2">
+                <LayoutGrid className="w-4 h-4" />
+                <span className="text-xs font-semibold">Backoffice</span>
+              </a>
+            </Button>
             <Button asChild data-testid="button-login">
               <a href="/">{t('landing.dashboard')}</a>
             </Button>
